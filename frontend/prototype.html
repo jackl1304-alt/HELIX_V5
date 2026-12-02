@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HELIX – Interactive Prototype</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    .view { display: none; }
+    .view.active { display: block; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen">
+  <div class="flex min-h-screen">
+    <!-- Sidebar -->
+    <aside class="w-64 bg-white border-r border-slate-200 flex flex-col fixed h-full">
+      <div class="p-5 border-b border-slate-100">
+        <div class="flex items-center gap-3">
+          <img src="helix-logo.jpg" alt="HELIX" class="w-10 h-10 rounded-lg object-cover" />
+          <div>
+            <div class="font-semibold leading-tight">HELIX</div>
+            <div class="text-[10px] text-slate-500 -mt-0.5">MEDTECH REGULATORY INTELLIGENCE</div>
+          </div>
+        </div>
+      </div>
+      <nav class="flex-1 p-3 text-sm space-y-0.5 overflow-y-auto" id="nav">
+        <a href="#" data-view="overview" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg bg-blue-50 text-blue-700 font-medium">Overview</a>
+        <a href="#" data-view="regulatory" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50">Regulatory Updates</a>
+        <a href="#" data-view="standards" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50">Standards</a>
+        <a href="#" data-view="patents" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50">Patente</a>
+        <a href="#" data-view="caselaw" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50">Rechtsprechung</a>
+        <a href="#" data-view="vigilance" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50">Sicherheitsmeldungen</a>
+        <a href="#" data-view="approvals" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50">Zulassungen</a>
+      </nav>
+      <div class="p-4 border-t border-slate-100 text-xs">
+        <div class="flex items-center gap-2 mb-2">
+          <div class="w-8 h-8 rounded-full bg-slate-200 flex items-center justify-center text-xs font-medium">JD</div>
+          <div>
+            <div class="font-medium">Jack D.</div>
+            <div class="text-slate-500">Regulatory Lead</div>
+          </div>
+        </div>
+        <div class="text-emerald-600 font-medium">Enterprise Plan</div>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="flex-1 ml-64 p-6">
+      <div class="max-w-7xl mx-auto">
+        <!-- Overview -->
+        <div id="overview" class="view active">
+          <h1 class="text-2xl font-semibold mb-1">Overview</h1>
+          <p class="text-sm text-slate-500 mb-6">Stay ahead of global regulatory changes and intelligence.</p>
+          <div class="grid grid-cols-4 gap-4 mb-6">
+            <div class="bg-white rounded-xl border p-4"><div class="text-xs text-slate-500">Countries</div><div class="text-2xl font-semibold mt-1">16+</div></div>
+            <div class="bg-white rounded-xl border p-4"><div class="text-xs text-slate-500">Updates</div><div class="text-2xl font-semibold mt-1">24</div></div>
+            <div class="bg-white rounded-xl border p-4"><div class="text-xs text-slate-500">Alerts</div><div class="text-2xl font-semibold mt-1">8</div></div>
+            <div class="bg-white rounded-xl border p-4"><div class="text-xs text-slate-500">Compliance</div><div class="text-2xl font-semibold mt-1">98%</div></div>
+          </div>
+          <div class="bg-white rounded-xl border p-6">
+            <h2 class="font-medium mb-4">Abgedeckte Bereiche</h2>
+            <div class="grid grid-cols-2 gap-3 text-sm">
+              <div class="p-3 bg-emerald-50 rounded-lg">✅ Regulatory (MDR, FDA, IMDRF, ANVISA…)</div>
+              <div class="p-3 bg-emerald-50 rounded-lg">✅ Standards (ISO 13485, 14971, IEC 62304)</div>
+              <div class="p-3 bg-emerald-50 rounded-lg">✅ Patente (EPO OPS, CPC A61B+)</div>
+              <div class="p-3 bg-amber-50 rounded-lg">⚠️ Rechtsprechung (Curia, CourtListener)</div>
+              <div class="p-3 bg-amber-50 rounded-lg">⚠️ Sicherheitsmeldungen (MAUDE, EUDAMED)</div>
+              <div class="p-3 bg-amber-50 rounded-lg">⚠️ Zulassungen (EUDAMED, FDA 510k)</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Regulatory -->
+        <div id="regulatory" class="view">
+          <h1 class="text-2xl font-semibold mb-6">Regulatory Updates</h1>
+          <div class="space-y-3">
+            <div class="bg-white rounded-xl border p-4 flex justify-between items-center">
+              <div><div class="font-medium">EU MDR 2017/745</div><div class="text-sm text-slate-500">Konsolidierte Fassung · EUR-Lex</div></div>
+              <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02017R0745-20230320" target="_blank" class="text-sm text-blue-600">Quelle →</a>
+            </div>
+            <div class="bg-white rounded-xl border p-4 flex justify-between items-center">
+              <div><div class="font-medium">FDA QMSR (21 CFR 820)</div><div class="text-sm text-slate-500">Quality Management System Regulation</div></div>
+              <a href="https://www.ecfr.gov/current/title-21/chapter-I/subchapter-H/part-820" target="_blank" class="text-sm text-blue-600">Quelle →</a>
+            </div>
+            <div class="bg-white rounded-xl border p-4 flex justify-between items-center">
+              <div><div class="font-medium">IMDRF Essential Principles</div><div class="text-sm text-slate-500">N47 · Harmonisierung</div></div>
+              <a href="https://www.imdrf.org/documents" target="_blank" class="text-sm text-blue-600">Quelle →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Standards -->
+        <div id="standards" class="view">
+          <h1 class="text-2xl font-semibold mb-6">Standards</h1>
+          <div class="space-y-3">
+            <div class="bg-white rounded-xl border p-4 flex justify-between items-center">
+              <div><div class="font-medium">ISO 13485:2016</div><div class="text-sm text-slate-500">QMS · Zertifizierung</div></div>
+              <a href="https://www.iso.org/standard/59752.html" target="_blank" class="text-sm text-blue-600">Quelle →</a>
+            </div>
+            <div class="bg-white rounded-xl border p-4 flex justify-between items-center">
+              <div><div class="font-medium">ISO 14971:2019</div><div class="text-sm text-slate-500">Risikomanagement</div></div>
+              <a href="https://www.iso.org/standard/72704.html" target="_blank" class="text-sm text-blue-600">Quelle →</a>
+            </div>
+            <div class="bg-white rounded-xl border p-4 flex justify-between items-center">
+              <div><div class="font-medium">IEC 62304</div><div class="text-sm text-slate-500">Software Lifecycle</div></div>
+              <a href="https://www.iso.org/standard/38421.html" target="_blank" class="text-sm text-blue-600">Quelle →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Patents -->
+        <div id="patents" class="view">
+          <h1 class="text-2xl font-semibold mb-6">Patente</h1>
+          <div class="bg-white rounded-xl border p-5">
+            <div class="font-medium mb-2">EPO OPS / CPC</div>
+            <div class="text-sm text-slate-600 space-y-1">
+              <div>• A61B – Diagnosis; Surgery</div>
+              <div>• A61F – Implants / Prostheses</div>
+              <div>• A61M – Devices for introducing media</div>
+              <div>• G16H – Healthcare Informatics</div>
+            </div>
+            <a href="https://www.epo.org/en/searching-for-patents/data/web-services/ops" target="_blank" class="inline-block mt-4 text-sm text-blue-600">EPO OPS →</a>
+          </div>
+        </div>
+
+        <!-- Case Law -->
+        <div id="caselaw" class="view">
+          <h1 class="text-2xl font-semibold mb-6">Rechtsprechung</h1>
+          <div class="space-y-3">
+            <div class="bg-white rounded-xl border p-4">
+              <div class="font-medium">C-10/24 – Dürr Dental</div>
+              <div class="text-sm text-slate-500 mt-1">Händlerpflichten unter MDR Art. 14 · EuGH 2026</div>
+            </div>
+            <div class="bg-white rounded-xl border p-4">
+              <div class="font-medium">C-427/24 – Patientenarmbänder</div>
+              <div class="text-sm text-slate-500 mt-1">Begriff „Medizinprodukt“ · EuGH 2026</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Vigilance -->
+        <div id="vigilance" class="view">
+          <h1 class="text-2xl font-semibold mb-6">Sicherheitsmeldungen</h1>
+          <div class="space-y-3">
+            <div class="bg-white rounded-xl border p-4 flex justify-between items-center">
+              <div><div class="font-medium">FDA MAUDE / AEMS</div><div class="text-sm text-slate-500">Device Adverse Events</div></div>
+              <a href="https://www.fda.gov/medical-devices/mandatory-reporting-requirements-manufacturers-importers-and-device-user-facilities/about-manufacturer-and-user-facility-device-experience-maude-database" target="_blank" class="text-sm text-blue-600">Quelle →</a>
+            </div>
+            <div class="bg-white rounded-xl border p-4 flex justify-between items-center">
+              <div><div class="font-medium">EUDAMED Vigilance</div><div class="text-sm text-slate-500">MDR Art. 87–92 · MIR / FSCA</div></div>
+              <a href="https://webgate.ec.europa.eu/eudamed/" target="_blank" class="text-sm text-blue-600">Quelle →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Approvals -->
+        <div id="approvals" class="view">
+          <h1 class="text-2xl font-semibold mb-6">Zulassungen</h1>
+          <div class="bg-white rounded-xl border p-5 text-sm text-slate-600">
+            EUDAMED (Actor, UDI, Certificates) · FDA 510(k) / PMA · Health Canada · TGA · PMDA · NMPA
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    document.querySelectorAll('.nav-item').forEach(item => {
+      item.addEventListener('click', e => {
+        e.preventDefault();
+        document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('bg-blue-50', 'text-blue-700', 'font-medium'));
+        item.classList.add('bg-blue-50', 'text-blue-700', 'font-medium');
+        document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+        document.getElementById(item.dataset.view).classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
