@@ -137,7 +137,7 @@ model PatentReference {
   updatedAt     DateTime @updatedAt
 
   @@index([patentNumber])
-  @@index([cpcClasses])
+  @@index([cpcClasses], type: Gin)
 }
 
 model CaseLaw {

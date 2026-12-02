@@ -1,20 +1,17 @@
-import { realRegulations } from "@/../../backend/real-regulations-seed"; // adjust path as needed
+"use server";
 
-// In a real seed script or Server Action for global knowledge:
+import { loadKnowledge } from "@/lib/queries";
+
 export async function getGlobalKnowledgeBase() {
-  "use server";
-  // In production this comes from Prisma:
-  // return await prisma.regulation.findMany({ where: { organizationId: null }, include: { clauses: true } });
-  return realRegulations;
+  const knowledge = await loadKnowledge();
+  return knowledge.regulations;
 }
 
 export async function searchRegulations(query: string) {
-  "use server";
-  const q = query.toLowerCase();
-  return realRegulations.filter(
-    (r) =>
-      r.title.toLowerCase().includes(q) ||
-      r.code.toLowerCase().includes(q) ||
-      r.summary.toLowerCase().includes(q)
-  );
+  const knowledge = await loadKnowledge(query);
+  return knowledge.regulations;
+}
+
+export async function getKnowledge(query?: string) {
+  return loadKnowledge(query);
 }

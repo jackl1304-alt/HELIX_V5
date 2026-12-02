@@ -213,6 +213,8 @@ export const realRegulations = [
     clauses: []
   }
 ];
+
+export const realGuidanceDocuments = [
   {
     reference: "MDCG 2021-24",
     title: "Guidance on classification of medical devices",
