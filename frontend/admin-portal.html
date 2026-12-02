@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HELIX Admin – Worldwide Sources</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', system-ui, sans-serif; background: #f8fafc; color: #0f172a; }
+    .flex { display: flex; }
+    .sidebar { width: 260px; background: white; border-right: 1px solid #e2e8f0; height: 100vh; position: fixed; display: flex; flex-direction: column; }
+    .main { margin-left: 260px; padding: 24px; flex: 1; }
+    .logo-area { padding: 20px; border-bottom: 1px solid #f1f5f9; display: flex; align-items: center; gap: 12px; }
+    .logo-area img { width: 40px; height: 40px; border-radius: 8px; object-fit: cover; }
+    nav { flex: 1; padding: 12px; }
+    .nav-item { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 8px; color: #475569; text-decoration: none; font-size: 14px; margin-bottom: 2px; cursor: pointer; }
+    .nav-item:hover { background: #f8fafc; }
+    .nav-item.active { background: #eff6ff; color: #1d4ed8; font-weight: 500; }
+    .footer { padding: 16px; border-top: 1px solid #f1f5f9; font-size: 12px; }
+    h1 { font-size: 24px; font-weight: 600; margin-bottom: 4px; }
+    .subtitle { font-size: 14px; color: #64748b; margin-bottom: 24px; }
+    .card { background: white; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+    .view { display: none; }
+    .view.active { display: block; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #f1f5f9; }
+    th { font-weight: 600; color: #475569; background: #f8fafc; }
+    a { color: #2563eb; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .badge { font-size: 10px; padding: 2px 6px; border-radius: 4px; }
+    .ok { background: #d1fae5; color: #065f46; }
+    .warn { background: #fef3c7; color: #92400e; }
+  </style>
+</head>
+<body>
+  <div class="flex">
+    <aside class="sidebar">
+      <div class="logo-area">
+        <img src="helix-logo.jpg" alt="HELIX" />
+        <div>
+          <div style="font-weight:600">HELIX</div>
+          <div style="font-size:10px; color:#64748b">ADMIN</div>
+        </div>
+      </div>
+      <nav id="nav">
+        <div class="nav-item active" data-view="databases">Zulassungsdatenbanken</div>
+        <div class="nav-item" data-view="vigilance">Vigilance</div>
+        <div class="nav-item" data-view="regulations">Regulatorische Texte</div>
+        <div class="nav-item" data-view="standards">Standards</div>
+        <div class="nav-item" data-view="patents">Patente</div>
+        <div class="nav-item" data-view="caselaw">Rechtsprechung</div>
+        <div class="nav-item" data-view="harmonization">Harmonisierung</div>
+      </nav>
+      <div class="footer">
+        <div style="font-weight:500">Admin</div>
+        <div style="color:#059669">21 / 21 Sources active</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div style="max-width:1100px; margin:0 auto;">
+
+        <!-- Databases -->
+        <div id="databases" class="view active">
+          <h1>Zulassungs- & Registrierungsdatenbanken</h1>
+          <p class="subtitle">Weltweite offizielle Quellen</p>
+          <div class="card">
+            <table>
+              <tr><th>Land</th><th>Behörde</th><th>Datenbank</th><th>Status</th><th>Link</th></tr>
+              <tr><td>USA</td><td>FDA</td><td>510(k)</td><td><span class="badge ok">✅</span></td><td><a href="https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPMN/pmn.cfm" target="_blank">öffnen</a></td></tr>
+              <tr><td>USA</td><td>FDA</td><td>PMA</td><td><span class="badge ok">✅</span></td><td><a href="https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPMA/pma.cfm" target="_blank">öffnen</a></td></tr>
+              <tr><td>USA</td><td>FDA</td><td>GUDID</td><td><span class="badge ok">✅</span></td><td><a href="https://accessgudid.nlm.nih.gov/" target="_blank">öffnen</a></td></tr>
+              <tr><td>EU</td><td>EC</td><td>EUDAMED</td><td><span class="badge ok">✅</span></td><td><a href="https://ec.europa.eu/tools/eudamed" target="_blank">öffnen</a></td></tr>
+              <tr><td>Kanada</td><td>Health Canada</td><td>MDALL</td><td><span class="badge ok">✅</span></td><td><a href="https://health-products.canada.ca/mdall-limh/" target="_blank">öffnen</a></td></tr>
+              <tr><td>Australien</td><td>TGA</td><td>ARTG</td><td><span class="badge ok">✅</span></td><td><a href="https://www.tga.gov.au/resources/artg" target="_blank">öffnen</a></td></tr>
+              <tr><td>Japan</td><td>PMDA</td><td>PMDA</td><td><span class="badge ok">✅</span></td><td><a href="https://www.pmda.go.jp/" target="_blank">öffnen</a></td></tr>
+              <tr><td>China</td><td>NMPA</td><td>NMPA</td><td><span class="badge ok">✅</span></td><td><a href="https://www.nmpa.gov.cn/" target="_blank">öffnen</a></td></tr>
+              <tr><td>Brasilien</td><td>ANVISA</td><td>ANVISA</td><td><span class="badge ok">✅</span></td><td><a href="https://www.gov.br/anvisa/" target="_blank">öffnen</a></td></tr>
+              <tr><td>UK</td><td>MHRA</td><td>PARD</td><td><span class="badge ok">✅</span></td><td><a href="https://pard.mhra.gov.uk" target="_blank">öffnen</a></td></tr>
+              <tr><td>Schweiz</td><td>Swissmedic</td><td>swissdamed</td><td><span class="badge ok">✅</span></td><td><a href="https://www.swissmedic.ch" target="_blank">öffnen</a></td></tr>
+              <tr><td>Mexiko</td><td>COFEPRIS</td><td>COFEPRIS</td><td><span class="badge ok">✅</span></td><td><a href="https://www.gob.mx/cofepris" target="_blank">öffnen</a></td></tr>
+              <tr><td>Südkorea</td><td>MFDS</td><td>MFDS</td><td><span class="badge ok">✅</span></td><td><a href="https://www.mfds.go.kr/" target="_blank">öffnen</a></td></tr>
+              <tr><td>Indien</td><td>CDSCO</td><td>CDSCO</td><td><span class="badge ok">✅</span></td><td><a href="https://cdsco.gov.in/" target="_blank">öffnen</a></td></tr>
+              <tr><td>Saudi-Arabien</td><td>SFDA</td><td>SFDA</td><td><span class="badge ok">✅</span></td><td><a href="https://www.sfda.gov.sa/" target="_blank">öffnen</a></td></tr>
+            </table>
+          </div>
+        </div>
+
+        <!-- Vigilance -->
+        <div id="vigilance" class="view">
+          <h1>Vigilance / Sicherheitsmeldungen</h1>
+          <p class="subtitle">MAUDE, EUDAMED, nationale Behörden</p>
+          <div class="card">
+            <table>
+              <tr><th>Quelle</th><th>Inhalt</th><th>Link</th></tr>
+              <tr><td>FDA MAUDE</td><td>Device Adverse Events</td><td><a href="https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/search.cfm" target="_blank">öffnen</a></td></tr>
+              <tr><td>openFDA</td><td>API</td><td><a href="https://api.fda.gov/device/event" target="_blank">öffnen</a></td></tr>
+              <tr><td>EUDAMED Vigilance</td><td>MIR / FSCA</td><td><a href="https://webgate.ec.europa.eu/eudamed/" target="_blank">öffnen</a></td></tr>
+              <tr><td>BfArM</td><td>Deutschland</td><td><a href="https://www.bfarm.de" target="_blank">öffnen</a></td></tr>
+              <tr><td>MHRA Alerts</td><td>UK</td><td><a href="https://www.gov.uk/drug-device-alerts" target="_blank">öffnen</a></td></tr>
+              <tr><td>TGA DAEN</td><td>Australien</td><td><a href="https://www.tga.gov.au/resources/resource/database-adverse-event-notifications-daen" target="_blank">öffnen</a></td></tr>
+              <tr><td>Swissmedic</td><td>Schweiz</td><td><a href="https://www.swissmedic.ch" target="_blank">öffnen</a></td></tr>
+            </table>
+          </div>
+        </div>
+
+        <!-- Regulations -->
+        <div id="regulations" class="view">
+          <h1>Regulatorische Texte</h1>
+          <div class="card">
+            <table>
+              <tr><th>Regulierung</th><th>Link</th></tr>
+              <tr><td>EU MDR 2017/745</td><td><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02017R0745-20230320" target="_blank">EUR-Lex</a></td></tr>
+              <tr><td>EU IVDR 2017/746</td><td><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32017R0746" target="_blank">EUR-Lex</a></td></tr>
+              <tr><td>FDA QMSR (21 CFR 820)</td><td><a href="https://www.ecfr.gov/current/title-21/chapter-I/subchapter-H/part-820" target="_blank">eCFR</a></td></tr>
+              <tr><td>UK MDR 2002</td><td><a href="https://www.legislation.gov.uk/uksi/2002/618" target="_blank">legislation.gov.uk</a></td></tr>
+              <tr><td>IMDRF N47</td><td><a href="https://www.imdrf.org/documents" target="_blank">IMDRF</a></td></tr>
+            </table>
+          </div>
+        </div>
+
+        <!-- Standards -->
+        <div id="standards" class="view">
+          <h1>Standards</h1>
+          <div class="card">
+            <table>
+              <tr><th>Standard</th><th>Link</th></tr>
+              <tr><td>ISO 13485:2016</td><td><a href="https://www.iso.org/standard/59752.html" target="_blank">ISO</a></td></tr>
+              <tr><td>ISO 14971:2019</td><td><a href="https://www.iso.org/standard/72704.html" target="_blank">ISO</a></td></tr>
+              <tr><td>IEC 62304</td><td><a href="https://www.iso.org/standard/38421.html" target="_blank">ISO</a></td></tr>
+              <tr><td>IMDRF Documents</td><td><a href="https://www.imdrf.org/documents" target="_blank">IMDRF</a></td></tr>
+              <tr><td>MDCG Guidance</td><td><a href="https://health.ec.europa.eu/medical-devices-sector/new-regulations/guidance-mdcg-endorsed-documents-and-other-guidance_en" target="_blank">EC</a></td></tr>
+            </table>
+          </div>
+        </div>
+
+        <!-- Patents -->
+        <div id="patents" class="view">
+          <h1>Patente</h1>
+          <div class="card">
+            <table>
+              <tr><th>Quelle</th><th>Link</th></tr>
+              <tr><td>EPO OPS</td><td><a href="https://www.epo.org/en/searching-for-patents/data/web-services/ops" target="_blank">EPO</a></td></tr>
+              <tr><td>Espacenet</td><td><a href="https://worldwide.espacenet.com" target="_blank">Espacenet</a></td></tr>
+              <tr><td>CPC A61B</td><td><a href="https://www.uspto.gov/web/patents/classification/cpc/html/defA61B.html" target="_blank">USPTO</a></td></tr>
+            </table>
+          </div>
+        </div>
+
+        <!-- Case Law -->
+        <div id="caselaw" class="view">
+          <h1>Rechtsprechung</h1>
+          <div class="card">
+            <table>
+              <tr><th>Gericht</th><th>Link</th></tr>
+              <tr><td>EuGH (CURIA)</td><td><a href="https://curia.europa.eu" target="_blank">CURIA</a></td></tr>
+              <tr><td>CourtListener</td><td><a href="https://www.courtlistener.com" target="_blank">CourtListener</a></td></tr>
+              <tr><td>EUR-Lex</td><td><a href="https://eur-lex.europa.eu" target="_blank">EUR-Lex</a></td></tr>
+            </table>
+          </div>
+        </div>
+
+        <!-- Harmonization -->
+        <div id="harmonization" class="view">
+          <h1>Harmonisierung</h1>
+          <div class="card">
+            <table>
+              <tr><th>Organisation</th><th>Link</th></tr>
+              <tr><td>IMDRF</td><td><a href="https://www.imdrf.org" target="_blank">IMDRF</a></td></tr>
+              <tr><td>WHO tWLA-MD</td><td><a href="https://www.who.int" target="_blank">WHO</a></td></tr>
+              <tr><td>MDSAP</td><td><a href="https://www.fda.gov/medical-devices/cdrh-international-programs/medical-device-single-audit-program-mdsap" target="_blank">FDA</a></td></tr>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    document.querySelectorAll('.nav-item').forEach(item => {
+      item.addEventListener('click', () => {
+        document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+        item.classList.add('active');
+        document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+        document.getElementById(item.dataset.view).classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
