@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HELIX – Enterprise Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', system-ui, sans-serif; background: #f8fafc; color: #0f172a; }
+    .flex { display: flex; }
+    .sidebar { width: 260px; background: white; border-right: 1px solid #e2e8f0; height: 100vh; position: fixed; display: flex; flex-direction: column; }
+    .main { margin-left: 260px; padding: 24px; flex: 1; }
+    .logo-area { padding: 20px; border-bottom: 1px solid #f1f5f9; display: flex; align-items: center; gap: 12px; }
+    .logo-area img { width: 40px; height: 40px; border-radius: 8px; object-fit: cover; }
+    nav { flex: 1; padding: 12px; }
+    .nav-item { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 8px; color: #475569; text-decoration: none; font-size: 14px; margin-bottom: 2px; cursor: pointer; }
+    .nav-item:hover { background: #f8fafc; }
+    .nav-item.active { background: #eff6ff; color: #1d4ed8; font-weight: 500; }
+    .footer { padding: 16px; border-top: 1px solid #f1f5f9; font-size: 12px; }
+    h1 { font-size: 24px; font-weight: 600; margin-bottom: 4px; }
+    .subtitle { font-size: 14px; color: #64748b; margin-bottom: 24px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
+    .card { background: white; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; }
+    .kpi-label { font-size: 12px; color: #64748b; }
+    .kpi-value { font-size: 24px; font-weight: 600; margin-top: 4px; }
+    .kpi-change { font-size: 12px; margin-top: 4px; }
+    .green { color: #059669; }
+    .amber { color: #d97706; }
+    .view { display: none; }
+    .view.active { display: block; }
+    .item { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px; font-size: 14px; }
+    .badge { font-size: 10px; padding: 2px 6px; border-radius: 4px; }
+    .badge-high { background: #fee2e2; color: #b91c1c; }
+    .badge-med { background: #fef3c7; color: #b45309; }
+    .badge-low { background: #dbeafe; color: #1d4ed8; }
+    .progress { height: 6px; background: #f1f5f9; border-radius: 3px; margin: 4px 0 8px; }
+    .progress-bar { height: 100%; background: #10b981; border-radius: 3px; }
+    .btn { background: #0a1628; color: white; padding: 8px 14px; border-radius: 8px; font-size: 13px; border: none; cursor: pointer; }
+    .link { color: #2563eb; font-size: 12px; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="flex">
+    <aside class="sidebar">
+      <div class="logo-area">
+        <img src="helix-logo.jpg" alt="HELIX" />
+        <div>
+          <div style="font-weight:600">HELIX</div>
+          <div style="font-size:10px; color:#64748b">ENTERPRISE</div>
+        </div>
+      </div>
+      <nav id="nav">
+        <div class="nav-item active" data-view="overview">Overview</div>
+        <div class="nav-item" data-view="feed">Regulatory Feed</div>
+        <div class="nav-item" data-view="watchlist">Watchlist</div>
+        <div class="nav-item" data-view="risk">Risk Intelligence</div>
+        <div class="nav-item" data-view="compliance">Compliance Score</div>
+        <div class="nav-item" data-view="patents">Patente</div>
+        <div class="nav-item" data-view="inspection">Inspection Package</div>
+      </nav>
+      <div class="footer">
+        <div style="font-weight:500">Jack D.</div>
+        <div class="green">Strategic Plan</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div style="max-width:1200px; margin:0 auto;">
+
+        <!-- Overview -->
+        <div id="overview" class="view active">
+          <h1>Overview</h1>
+          <p class="subtitle">Enterprise Regulatory Intelligence</p>
+          <div class="kpi-grid">
+            <div class="card"><div class="kpi-label">High Impact Alerts</div><div class="kpi-value">8</div><div class="kpi-change amber">+2 this week</div></div>
+            <div class="card"><div class="kpi-label">Regulatory Changes</div><div class="kpi-value">24</div><div class="kpi-change green">+12%</div></div>
+            <div class="card"><div class="kpi-label">Watchlist Hits</div><div class="kpi-value">11</div><div class="kpi-change green">5 products</div></div>
+            <div class="card"><div class="kpi-label">Compliance Score</div><div class="kpi-value">98%</div><div class="kpi-change green">+1%</div></div>
+          </div>
+          <div class="card">
+            <div style="font-weight:500; margin-bottom:12px">Top Actions</div>
+            <div class="item"><span class="badge badge-high">High</span> MDR Amendment 2024/12 – Review Technical Documentation</div>
+            <div class="item"><span class="badge badge-med">Med</span> FDA AI/ML Draft Guidance – Assess impact on software products</div>
+            <div class="item"><span class="badge badge-low">Low</span> IMDRF Cybersecurity Consultation – Comment period open</div>
+          </div>
+        </div>
+
+        <!-- Regulatory Feed -->
+        <div id="feed" class="view">
+          <h1>Regulatory Feed</h1>
+          <p class="subtitle">Automatische Überwachung – Impact-Score</p>
+          <div class="card" style="margin-bottom:12px">
+            <div class="item">
+              <div style="flex:1"><strong>EU MDR Amendment 2024/12</strong><br><span style="font-size:12px; color:#64748b">European Commission · 18 Jun 2024</span></div>
+              <span class="badge badge-high">High Impact</span>
+            </div>
+            <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02017R0745-20230320" target="_blank" class="link">Quelle →</a>
+          </div>
+          <div class="card" style="margin-bottom:12px">
+            <div class="item">
+              <div style="flex:1"><strong>FDA Draft Guidance: AI/ML in Medical Devices</strong><br><span style="font-size:12px; color:#64748b">U.S. FDA · 17 Jun 2024</span></div>
+              <span class="badge badge-med">Medium</span>
+            </div>
+            <a href="https://www.fda.gov/medical-devices" target="_blank" class="link">Quelle →</a>
+          </div>
+          <div class="card">
+            <div class="item">
+              <div style="flex:1"><strong>IMDRF Cybersecurity Consultation</strong><br><span style="font-size:12px; color:#64748b">IMDRF · 14 Jun 2024</span></div>
+              <span class="badge badge-low">Low</span>
+            </div>
+            <a href="https://www.imdrf.org/documents" target="_blank" class="link">Quelle →</a>
+          </div>
+        </div>
+
+        <!-- Watchlist -->
+        <div id="watchlist" class="view">
+          <h1>Watchlist</h1>
+          <p class="subtitle">Produkte und Familien mit automatischer Zuordnung</p>
+          <div class="card" style="margin-bottom:12px">
+            <div style="display:flex; justify-content:space-between"><strong>Coronary Stent System (DES)</strong><span class="green">5 Updates</span></div>
+            <div style="font-size:12px; color:#64748b; margin-top:4px">Class III · MDR + FDA</div>
+          </div>
+          <div class="card" style="margin-bottom:12px">
+            <div style="display:flex; justify-content:space-between"><strong>Implantable Cardiac Monitor</strong><span class="green">3 Updates</span></div>
+            <div style="font-size:12px; color:#64748b; margin-top:4px">Class IIb · MDR</div>
+          </div>
+          <div class="card">
+            <div style="display:flex; justify-content:space-between"><strong>Powered Bone Drill</strong><span class="green">2 Updates</span></div>
+            <div style="font-size:12px; color:#64748b; margin-top:4px">Class IIa · MDR</div>
+          </div>
+          <button class="btn" style="margin-top:16px">+ Produkt hinzufügen</button>
+        </div>
+
+        <!-- Risk Intelligence -->
+        <div id="risk" class="view">
+          <h1>Risk Intelligence</h1>
+          <p class="subtitle">MAUDE · EUDAMED · BfArM – Signal Detection</p>
+          <div class="card">
+            <div style="font-weight:500; margin-bottom:12px">Aktuelle Signale</div>
+            <div class="item"><span class="badge badge-high">Critical</span> Coronary Stent – 3 Serious Incidents (30 Tage)</div>
+            <div class="item"><span class="badge badge-med">Medium</span> Powered Bone Drill – Software-related events rising</div>
+            <div class="item"><span class="badge badge-low">Low</span> Cardiac Monitor – baseline</div>
+          </div>
+          <div style="margin-top:16px; font-size:12px">
+            <a href="https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/search.cfm" target="_blank" class="link">MAUDE →</a> · 
+            <a href="https://webgate.ec.europa.eu/eudamed/" target="_blank" class="link">EUDAMED →</a>
+          </div>
+        </div>
+
+        <!-- Compliance Score -->
+        <div id="compliance" class="view">
+          <h1>Compliance Score</h1>
+          <p class="subtitle">Live-Bewertung nach ISO 13485 · ISO 14971 · MDR</p>
+          <div class="card" style="text-align:center; margin-bottom:16px">
+            <div style="font-size:48px; font-weight:600; color:#059669">98%</div>
+            <div style="font-size:14px; color:#64748b">Overall Score</div>
+          </div>
+          <div class="card">
+            <div style="font-size:14px; margin-bottom:8px; display:flex; justify-content:space-between"><span>Documentation</span><span>96%</span></div>
+            <div class="progress"><div class="progress-bar" style="width:96%"></div></div>
+            <div style="font-size:14px; margin-bottom:8px; display:flex; justify-content:space-between"><span>Quality Management</span><span>99%</span></div>
+            <div class="progress"><div class="progress-bar" style="width:99%"></div></div>
+            <div style="font-size:14px; margin-bottom:8px; display:flex; justify-content:space-between"><span>Post-Market Surveillance</span><span>97%</span></div>
+            <div class="progress"><div class="progress-bar" style="width:97%"></div></div>
+            <div style="font-size:14px; margin-bottom:8px; display:flex; justify-content:space-between"><span>Risk Management</span><span>98%</span></div>
+            <div class="progress"><div class="progress-bar" style="width:98%"></div></div>
+          </div>
+          <button class="btn" style="margin-top:16px">Inspection Package exportieren</button>
+        </div>
+
+        <!-- Patents -->
+        <div id="patents" class="view">
+          <h1>Patente</h1>
+          <p class="subtitle">EPO OPS · CPC A61B / A61F / G16H</p>
+          <div class="card">
+            <div style="font-weight:500; margin-bottom:8px">Neue Anmeldungen (90 Tage)</div>
+            <div class="item">A61B17/00 – Surgical instruments · 42 filings</div>
+            <div class="item">A61F2/00 – Implants · 28 filings</div>
+            <div class="item">G16H40/00 – Healthcare IT · 19 filings</div>
+            <a href="https://www.epo.org/en/searching-for-patents/data/web-services/ops" target="_blank" class="link">EPO OPS →</a>
+          </div>
+        </div>
+
+        <!-- Inspection Package -->
+        <div id="inspection" class="view">
+          <h1>Inspection Package</h1>
+          <p class="subtitle">One-Click Export für Behörden / Notified Bodies</p>
+          <div class="card">
+            <div style="margin-bottom:12px"><strong>Enthalten:</strong></div>
+            <div class="item">✅ Aktueller Compliance Score (98%)</div>
+            <div class="item">✅ Offene Gaps (2 Low)</div>
+            <div class="item">✅ Regulatory Changes der letzten 90 Tage</div>
+            <div class="item">✅ Audit Log Auszug</div>
+            <div class="item">✅ Watchlist-Status</div>
+            <button class="btn" style="margin-top:16px">Package generieren (PDF)</button>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    document.querySelectorAll('.nav-item').forEach(item => {
+      item.addEventListener('click', () => {
+        document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+        item.classList.add('active');
+        document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+        document.getElementById(item.dataset.view).classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
