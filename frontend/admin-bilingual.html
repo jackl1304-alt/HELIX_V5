@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HELIX Admin – Overview</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', system-ui, sans-serif; background: #f8fafc; color: #0f172a; }
+    .flex { display: flex; }
+    .sidebar { width: 260px; background: white; border-right: 1px solid #e2e8f0; height: 100vh; position: fixed; display: flex; flex-direction: column; }
+    .main { margin-left: 260px; padding: 24px; flex: 1; }
+    .logo-area { padding: 20px; border-bottom: 1px solid #f1f5f9; display: flex; align-items: center; gap: 12px; }
+    .logo-area img { width: 40px; height: 40px; border-radius: 8px; object-fit: cover; }
+    nav { flex: 1; padding: 12px; overflow-y: auto; }
+    .nav-item { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 8px; color: #475569; text-decoration: none; font-size: 14px; margin-bottom: 2px; cursor: pointer; }
+    .nav-item:hover { background: #f8fafc; }
+    .nav-item.active { background: #eff6ff; color: #1d4ed8; font-weight: 500; }
+    .footer { padding: 16px; border-top: 1px solid #f1f5f9; font-size: 12px; }
+    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+    h1 { font-size: 24px; font-weight: 600; }
+    .subtitle { font-size: 14px; color: #64748b; }
+    .lang { display: flex; gap: 4px; }
+    .lang button { padding: 4px 10px; border: 1px solid #e2e8f0; background: white; border-radius: 6px; font-size: 12px; cursor: pointer; }
+    .lang button.active { background: #0a1628; color: white; border-color: #0a1628; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 20px; }
+    .card { background: white; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; }
+    .kpi-label { font-size: 12px; color: #64748b; }
+    .kpi-value { font-size: 28px; font-weight: 600; margin-top: 4px; }
+    .kpi-change { font-size: 12px; margin-top: 4px; }
+    .green { color: #059669; }
+    .amber { color: #d97706; }
+    .row { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; margin-bottom: 20px; }
+    .bottom { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+    .chart-title { font-weight: 500; margin-bottom: 12px; display: flex; justify-content: space-between; }
+    .bars { display: flex; align-items: flex-end; gap: 8px; height: 140px; }
+    .bar { flex: 1; background: #3b82f6; border-radius: 4px 4px 0 0; }
+    .bar-labels { display: flex; justify-content: space-between; font-size: 11px; color: #94a3b8; margin-top: 8px; }
+    .item { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 12px; font-size: 13px; }
+    .badge { font-size: 10px; padding: 2px 6px; border-radius: 4px; }
+    .badge-high { background: #fee2e2; color: #b91c1c; }
+    .badge-med { background: #fef3c7; color: #b45309; }
+    .badge-low { background: #dbeafe; color: #1d4ed8; }
+    .progress { height: 6px; background: #f1f5f9; border-radius: 3px; margin: 4px 0 8px; }
+    .progress-bar { height: 100%; background: #10b981; border-radius: 3px; }
+    .link { color: #2563eb; font-size: 12px; }
+    .btn { background: #0a1628; color: white; padding: 8px 14px; border-radius: 8px; font-size: 13px; border: none; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="flex">
+    <aside class="sidebar">
+      <div class="logo-area">
+        <img src="helix-logo.jpg" alt="HELIX" />
+        <div>
+          <div style="font-weight:600">HELIX</div>
+          <div style="font-size:10px; color:#64748b">ADMIN</div>
+        </div>
+      </div>
+      <nav id="nav">
+        <div class="nav-item active" data-en="Overview" data-de="Übersicht">Overview</div>
+        <div class="nav-item" data-en="Regulatory Updates" data-de="Regulatorische Updates">Regulatory Updates</div>
+        <div class="nav-item" data-en="Standards & Guidance" data-de="Standards & Leitlinien">Standards & Guidance</div>
+        <div class="nav-item" data-en="Approvals & Registrations" data-de="Zulassungen & Registrierungen">Approvals & Registrations</div>
+        <div class="nav-item" data-en="Vigilance & Safety" data-de="Vigilanz & Sicherheit">Vigilance & Safety</div>
+        <div class="nav-item" data-en="Patents" data-de="Patente">Patents</div>
+        <div class="nav-item" data-en="Case Law" data-de="Rechtsprechung">Case Law</div>
+        <div class="nav-item" data-en="Compliance Score" data-de="Compliance-Score">Compliance Score</div>
+        <div class="nav-item" data-en="Watchlists" data-de="Beobachtungslisten">Watchlists</div>
+        <div class="nav-item" data-en="Reports" data-de="Berichte">Reports</div>
+        <div class="nav-item" data-en="Sources" data-de="Quellen">Sources</div>
+        <div class="nav-item" data-en="Settings" data-de="Einstellungen">Settings</div>
+      </nav>
+      <div class="footer">
+        <div style="font-weight:500">Jack D.</div>
+        <div class="green">Strategic Plan</div>
+        <div style="color:#94a3b8; margin-top:4px">Sources: 21 / 21 active</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div style="max-width:1200px; margin:0 auto;">
+        <div class="header">
+          <div>
+            <h1 id="page-title">Overview</h1>
+            <p class="subtitle" id="page-sub">Stay ahead of global regulatory changes and intelligence.</p>
+          </div>
+          <div style="display:flex; align-items:center; gap:12px">
+            <div class="lang">
+              <button class="active" id="btn-en">EN</button>
+              <button id="btn-de">DE</button>
+            </div>
+            <button class="btn" id="btn-export">Export Report</button>
+          </div>
+        </div>
+
+        <!-- KPIs -->
+        <div class="kpi-grid">
+          <div class="card">
+            <div class="kpi-label" data-en="Countries Monitored" data-de="Überwachte Länder">Countries Monitored</div>
+            <div class="kpi-value">16+</div>
+            <div class="kpi-change green" data-en="+2 new this month" data-de="+2 neu diesen Monat">+2 new this month</div>
+          </div>
+          <div class="card">
+            <div class="kpi-label" data-en="New Regulatory Updates" data-de="Neue regulatorische Updates">New Regulatory Updates</div>
+            <div class="kpi-value">24</div>
+            <div class="kpi-change green" data-en="+12% vs last month" data-de="+12% gegenüber Vormonat">+12% vs last month</div>
+          </div>
+          <div class="card">
+            <div class="kpi-label" data-en="High Impact Alerts" data-de="Alerts mit hoher Auswirkung">High Impact Alerts</div>
+            <div class="kpi-value">8</div>
+            <div class="kpi-change amber" data-en="+2 critical this week" data-de="+2 kritisch diese Woche">+2 critical this week</div>
+          </div>
+          <div class="card">
+            <div class="kpi-label" data-en="Compliance Score" data-de="Compliance-Score">Compliance Score</div>
+            <div class="kpi-value">98%</div>
+            <div class="kpi-change green" data-en="+1% vs last month" data-de="+1% gegenüber Vormonat">+1% vs last month</div>
+          </div>
+        </div>
+
+        <!-- Charts -->
+        <div class="row">
+          <div class="card">
+            <div class="chart-title">
+              <span data-en="Regulatory Update Trend" data-de="Trend regulatorischer Updates">Regulatory Update Trend</span>
+              <select style="font-size:12px; border:1px solid #e2e8f0; border-radius:6px; padding:4px 8px">
+                <option data-en="Last 6 Months" data-de="Letzte 6 Monate">Last 6 Months</option>
+              </select>
+            </div>
+            <div class="bars">
+              <div class="bar" style="height:40%; background:#bfdbfe"></div>
+              <div class="bar" style="height:50%; background:#93c5fd"></div>
+              <div class="bar" style="height:55%; background:#60a5fa"></div>
+              <div class="bar" style="height:70%; background:#3b82f6"></div>
+              <div class="bar" style="height:85%; background:#2563eb"></div>
+              <div class="bar" style="height:90%; background:#1d4ed8"></div>
+            </div>
+            <div class="bar-labels"><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></div>
+          </div>
+          <div class="card">
+            <div class="chart-title"><span data-en="Updates by Region" data-de="Updates nach Region">Updates by Region</span></div>
+            <div style="text-align:center">
+              <svg width="120" height="120" viewBox="0 0 36 36">
+                <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#e2e8f0" stroke-width="3"/>
+                <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#3b82f6" stroke-width="3" stroke-dasharray="42, 100"/>
+                <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#10b981" stroke-width="3" stroke-dasharray="33, 100" stroke-dashoffset="-42"/>
+                <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#8b5cf6" stroke-width="3" stroke-dasharray="17, 100" stroke-dashoffset="-75"/>
+              </svg>
+            </div>
+            <div style="font-size:12px; margin-top:12px">
+              <div style="display:flex; justify-content:space-between"><span>Europe</span><span>10 (42%)</span></div>
+              <div style="display:flex; justify-content:space-between"><span>North America</span><span>8 (33%)</span></div>
+              <div style="display:flex; justify-content:space-between"><span>Asia Pacific</span><span>4 (17%)</span></div>
+              <div style="display:flex; justify-content:space-between"><span>Other</span><span>2 (8%)</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom -->
+        <div class="bottom">
+          <div class="card">
+            <div class="chart-title">
+              <span data-en="Top Recent Updates" data-de="Aktuelle Updates">Top Recent Updates</span>
+              <a href="#" class="link" data-en="View all →" data-de="Alle anzeigen →">View all →</a>
+            </div>
+            <div class="item">
+              <div style="width:32px;height:32px;background:#dbeafe;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#1d4ed8">EU</div>
+              <div style="flex:1"><div style="font-weight:500">MDR Amendment 2024/12</div><div style="font-size:11px;color:#64748b">European Commission · Guidance</div></div>
+              <span class="badge badge-high">High</span>
+            </div>
+            <div class="item">
+              <div style="width:32px;height:32px;background:#d1fae5;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#059669">FDA</div>
+              <div style="flex:1"><div style="font-weight:500">AI/ML in Medical Devices</div><div style="font-size:11px;color:#64748b">U.S. FDA · Draft Guidance</div></div>
+              <span class="badge badge-med">Medium</span>
+            </div>
+            <div class="item">
+              <div style="width:32px;height:32px;background:#ede9fe;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#7c3aed">IM</div>
+              <div style="flex:1"><div style="font-weight:500">IMDRF Cybersecurity</div><div style="font-size:11px;color:#64748b">IMDRF · Consultation</div></div>
+              <span class="badge badge-low">Low</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="chart-title">
+              <span data-en="Watchlist Summary" data-de="Beobachtungsliste">Watchlist Summary</span>
+              <a href="#" class="link" data-en="View all →" data-de="Alle anzeigen →">View all →</a>
+            </div>
+            <div style="font-size:13px; margin-bottom:10px; display:flex; justify-content:space-between"><span>Coronary Stent System</span><span class="green">5 updates</span></div>
+            <div style="font-size:13px; margin-bottom:10px; display:flex; justify-content:space-between"><span>Implantable Cardiac Monitor</span><span class="green">3 updates</span></div>
+            <div style="font-size:13px; margin-bottom:10px; display:flex; justify-content:space-between"><span>Powered Bone Drill</span><span class="green">2 updates</span></div>
+            <a href="#" class="link" data-en="Manage Watchlists →" data-de="Beobachtungslisten verwalten →">Manage Watchlists →</a>
+          </div>
+
+          <div class="card">
+            <div class="chart-title">
+              <span data-en="Compliance at a Glance" data-de="Compliance auf einen Blick">Compliance at a Glance</span>
+              <a href="#" class="link" data-en="View report →" data-de="Bericht anzeigen →">View report →</a>
+            </div>
+            <div style="text-align:center; margin-bottom:12px">
+              <svg width="80" height="80" viewBox="0 0 36 36" style="margin:0 auto; display:block">
+                <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#e2e8f0" stroke-width="3"/>
+                <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#10b981" stroke-width="3" stroke-dasharray="98, 100"/>
+              </svg>
+              <div style="font-size:20px; font-weight:600; margin-top:-50px">98%</div>
+            </div>
+            <div style="font-size:12px">
+              <div style="display:flex; justify-content:space-between"><span data-en="Documentation" data-de="Dokumentation">Documentation</span><span>96%</span></div>
+              <div class="progress"><div class="progress-bar" style="width:96%"></div></div>
+              <div style="display:flex; justify-content:space-between"><span data-en="Quality Management" data-de="Qualitätsmanagement">Quality Management</span><span>99%</span></div>
+              <div class="progress"><div class="progress-bar" style="width:99%"></div></div>
+              <div style="display:flex; justify-content:space-between"><span data-en="Post-Market Surveillance" data-de="Marktüberwachung">Post-Market Surveillance</span><span>97%</span></div>
+              <div class="progress"><div class="progress-bar" style="width:97%"></div></div>
+            </div>
+            <div style="font-size:12px; color:#059669; margin-top:8px" data-en="Strong compliance posture" data-de="Starke Compliance-Position">Strong compliance posture</div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const btnEn = document.getElementById('btn-en');
+    const btnDe = document.getElementById('btn-de');
+    let lang = 'en';
+
+    function setLang(l) {
+      lang = l;
+      btnEn.classList.toggle('active', l === 'en');
+      btnDe.classList.toggle('active', l === 'de');
+      document.querySelectorAll('[data-en]').forEach(el => {
+        el.textContent = el.dataset[l];
+      });
+      document.querySelectorAll('.nav-item').forEach(el => {
+        el.textContent = el.dataset[l];
+      });
+      document.getElementById('page-title').textContent = document.querySelector('.nav-item.active').dataset[l];
+      document.getElementById('page-sub').textContent = l === 'en'
+        ? 'Stay ahead of global regulatory changes and intelligence.'
+        : 'Immer auf dem neuesten Stand bei regulatorischen Änderungen und Intelligence.';
+      document.getElementById('btn-export').textContent = l === 'en' ? 'Export Report' : 'Bericht exportieren';
+    }
+
+    btnEn.onclick = () => setLang('en');
+    btnDe.onclick = () => setLang('de');
+  </script>
+</body>
+</html>
