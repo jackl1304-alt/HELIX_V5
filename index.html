@@ -2,10 +2,82 @@
 <html lang="de">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="refresh" content="0; url=frontend/admin-bilingual.html" />
-  <title>HELIX</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HELIX – Admin Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', system-ui, sans-serif; background: #f8fafc; color: #0f172a; min-height: 100vh; }
+    .flex { display: flex; }
+    .sidebar { width: 260px; background: white; border-right: 1px solid #e2e8f0; height: 100vh; position: fixed; display: flex; flex-direction: column; }
+    .main { margin-left: 260px; padding: 32px; flex: 1; }
+    .logo-area { padding: 20px; border-bottom: 1px solid #f1f5f9; display: flex; align-items: center; gap: 12px; }
+    .logo-area img { width: 40px; height: 40px; border-radius: 8px; object-fit: cover; }
+    nav { flex: 1; padding: 12px; }
+    .nav-item { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 8px; color: #475569; text-decoration: none; font-size: 14px; margin-bottom: 2px; }
+    .nav-item:hover { background: #f8fafc; }
+    .nav-item.active { background: #eff6ff; color: #1d4ed8; font-weight: 500; }
+    .footer { padding: 16px; border-top: 1px solid #f1f5f9; font-size: 12px; }
+    h1 { font-size: 28px; font-weight: 600; margin-bottom: 8px; }
+    .subtitle { font-size: 15px; color: #64748b; margin-bottom: 32px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+    .card { background: white; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; text-decoration: none; color: inherit; transition: box-shadow 0.15s; }
+    .card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+    .card h2 { font-size: 16px; font-weight: 600; margin-bottom: 6px; }
+    .card p { font-size: 13px; color: #64748b; }
+    .badge { display: inline-block; font-size: 10px; padding: 2px 6px; border-radius: 4px; background: #eff6ff; color: #1d4ed8; margin-top: 10px; }
+  </style>
 </head>
 <body>
-  <p>Redirecting to <a href="frontend/admin-bilingual.html">HELIX Admin</a>...</p>
+  <div class="flex">
+    <aside class="sidebar">
+      <div class="logo-area">
+        <img src="frontend/helix-logo.jpg" alt="HELIX" />
+        <div>
+          <div style="font-weight:600">HELIX</div>
+          <div style="font-size:10px; color:#64748b">ADMIN</div>
+        </div>
+      </div>
+      <nav>
+        <a href="index.html" class="nav-item active">Übersicht</a>
+        <a href="frontend/admin-bilingual.html" class="nav-item">Admin Overview (EN/DE)</a>
+        <a href="frontend/enterprise-dashboard.html" class="nav-item">Enterprise Dashboard</a>
+        <a href="frontend/admin-overview.html" class="nav-item">Admin Overview</a>
+        <a href="frontend/admin-portal.html" class="nav-item">Quellen-Portal</a>
+        <a href="frontend/dashboard-final.html" class="nav-item">Dashboard Final</a>
+      </nav>
+      <div class="footer">
+        <div style="font-weight:500">Jack D.</div>
+        <div style="color:#059669">Strategic Plan</div>
+      </div>
+    </aside>
+    <main class="main">
+      <h1>HELIX Admin</h1>
+      <p class="subtitle">Wähle eine Ansicht</p>
+      <div class="grid">
+        <a href="frontend/admin-bilingual.html" class="card">
+          <h2>Admin Overview (EN/DE)</h2>
+          <p>High-End Dashboard mit Sprachumschaltung, KPIs, Trends, Watchlist und Compliance Score.</p>
+          <span class="badge">Empfohlen</span>
+        </a>
+        <a href="frontend/enterprise-dashboard.html" class="card">
+          <h2>Enterprise Dashboard</h2>
+          <p>Regulatory Feed, Watchlist, Risk Intelligence, Compliance Score, Patente, Inspection Package.</p>
+        </a>
+        <a href="frontend/admin-overview.html" class="card">
+          <h2>Admin Overview</h2>
+          <p>Klassische Overview im Referenz-Stil mit Charts und Bottom-Karten.</p>
+        </a>
+        <a href="frontend/admin-portal.html" class="card">
+          <h2>Quellen-Portal</h2>
+          <p>Alle weltweiten Datenbanken, Vigilance, Standards, Patente und Rechtsprechung mit direkten Links.</p>
+        </a>
+        <a href="frontend/dashboard-final.html" class="card">
+          <h2>Dashboard Final</h2>
+          <p>Saubere Variante ohne externe Abhängigkeiten.</p>
+        </a>
+      </div>
+    </main>
+  </div>
 </body>
 </html>
