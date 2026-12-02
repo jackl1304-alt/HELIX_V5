@@ -32,7 +32,10 @@ Für Konzerne und Zulassungs-Teams
 
 - Alles aus Enterprise
 - Zulassungs-Tracking (EUDAMED, FDA 510(k)/PMA)
-- Projektakte & Form Assistant
+- Project File & Form Assistant
+- Risk Intelligence & Signal Detection
+- Inspection Package Generator
+- White-Label Client Portal
 - AI-Assistenten (Regulatory, Approval, Project)
 - Custom Sources & API
 - Dedizierter Support / SSO
