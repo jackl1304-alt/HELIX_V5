@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HELIX – Regulatory Intelligence Platform</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    .logo-bg { background: #0a1628; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+  <!-- Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <img src="helix-logo.jpg" alt="HELIX" class="h-10 w-10 rounded-lg object-cover" />
+        <div>
+          <div class="font-semibold leading-tight">HELIX</div>
+          <div class="text-[10px] text-slate-500 -mt-0.5">Regulatory Intelligence</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-4 text-sm">
+        <span class="text-slate-500">Enterprise</span>
+        <button class="bg-[#0a1628] text-white px-4 py-2 rounded-lg text-sm">Demo buchen</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="bg-white border-b border-slate-100">
+    <div class="max-w-7xl mx-auto px-6 py-16 grid lg:grid-cols-2 gap-12 items-center">
+      <div>
+        <div class="inline-block text-xs font-medium text-teal-700 bg-teal-50 px-3 py-1 rounded-full mb-4">Regulatory Intelligence Platform</div>
+        <h1 class="text-5xl font-semibold tracking-tight leading-tight">
+          Alle Regularien.<br/>Alle Quellen.<br/>Eine Plattform.
+        </h1>
+        <p class="mt-5 text-lg text-slate-600 max-w-lg">
+          HELIX vereint weltweite MedTech-Regularien, Patente, Case Law, QMS-Standards und Zulassungen – mit echten, zitierten Daten.
+        </p>
+        <div class="mt-8 flex gap-3">
+          <button class="bg-[#0a1628] text-white px-6 py-3 rounded-lg text-sm font-medium">Platform öffnen</button>
+          <button class="border border-slate-200 px-6 py-3 rounded-lg text-sm">Quellen ansehen</button>
+        </div>
+      </div>
+      <div class="flex justify-center">
+        <img src="helix-logo.jpg" alt="HELIX Logo" class="w-64 h-64 rounded-3xl shadow-2xl object-cover" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Topics Grid -->
+  <section class="max-w-7xl mx-auto px-6 py-16">
+    <h2 class="text-2xl font-semibold mb-2">Abgedeckte Themen</h2>
+    <p class="text-slate-500 mb-8">Synthese aus weltweiten Quellen – validiert und klickbar.</p>
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+      <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02017R0745-20230320" target="_blank" class="bg-white p-5 rounded-xl border hover:shadow-md transition">
+        <div class="text-xs text-teal-600 font-medium">EU</div>
+        <div class="font-medium mt-1">MDR 2017/745</div>
+        <div class="text-sm text-slate-500 mt-1">Konsolidierte Fassung · EUR-Lex</div>
+      </a>
+      <a href="https://www.iso.org/standard/59752.html" target="_blank" class="bg-white p-5 rounded-xl border hover:shadow-md transition">
+        <div class="text-xs text-teal-600 font-medium">QMS</div>
+        <div class="font-medium mt-1">ISO 13485:2016</div>
+        <div class="text-sm text-slate-500 mt-1">Zertifizierung & Prozess</div>
+      </a>
+      <a href="https://www.iso.org/standard/72704.html" target="_blank" class="bg-white p-5 rounded-xl border hover:shadow-md transition">
+        <div class="text-xs text-teal-600 font-medium">Risiko</div>
+        <div class="font-medium mt-1">ISO 14971:2019</div>
+        <div class="text-sm text-slate-500 mt-1">Risk Management Lifecycle</div>
+      </a>
+      <a href="https://www.ecfr.gov/current/title-21/chapter-I/subchapter-H/part-820" target="_blank" class="bg-white p-5 rounded-xl border hover:shadow-md transition">
+        <div class="text-xs text-teal-600 font-medium">USA</div>
+        <div class="font-medium mt-1">FDA QMSR</div>
+        <div class="text-sm text-slate-500 mt-1">21 CFR 820 · ab 2026</div>
+      </a>
+      <a href="https://www.imdrf.org/documents" target="_blank" class="bg-white p-5 rounded-xl border hover:shadow-md transition">
+        <div class="text-xs text-teal-600 font-medium">Harmonisierung</div>
+        <div class="font-medium mt-1">IMDRF Documents</div>
+        <div class="text-sm text-slate-500 mt-1">N47 Essential Principles</div>
+      </a>
+      <a href="https://www.gov.br/anvisa/pt-br/english/regulation-of-products/medical-devices" target="_blank" class="bg-white p-5 rounded-xl border hover:shadow-md transition">
+        <div class="text-xs text-teal-600 font-medium">Brasilien</div>
+        <div class="font-medium mt-1">ANVISA RDC 751/2022</div>
+        <div class="text-sm text-slate-500 mt-1">Notificação & Registro</div>
+      </a>
+      <a href="https://www.epo.org/en/searching-for-patents/data/web-services/ops" target="_blank" class="bg-white p-5 rounded-xl border hover:shadow-md transition">
+        <div class="text-xs text-teal-600 font-medium">Patente</div>
+        <div class="font-medium mt-1">EPO OPS / Espacenet</div>
+        <div class="text-sm text-slate-500 mt-1">CPC A61B · A61F · G16H</div>
+      </a>
+      <a href="https://www.gov.uk/guidance/medical-devices-uk-regulations" target="_blank" class="bg-white p-5 rounded-xl border hover:shadow-md transition">
+        <div class="text-xs text-teal-600 font-medium">UK</div>
+        <div class="font-medium mt-1">UK MDR / MHRA</div>
+        <div class="text-sm text-slate-500 mt-1">UKCA Marking</div>
+      </a>
+      <a href="https://www.swissmedic.ch/swissmedic/en/home/medical-devices.html" target="_blank" class="bg-white p-5 rounded-xl border hover:shadow-md transition">
+        <div class="text-xs text-teal-600 font-medium">Schweiz</div>
+        <div class="font-medium mt-1">Swissmedic / MedDO</div>
+        <div class="text-sm text-slate-500 mt-1">Medizinprodukteverordnung</div>
+      </a>
+    </div>
+  </section>
+
+  <!-- Coverage -->
+  <section class="bg-white border-t border-slate-100 py-16">
+    <div class="max-w-7xl mx-auto px-6">
+      <h2 class="text-2xl font-semibold mb-8">Vollständige Abdeckung</h2>
+      <div class="grid md:grid-cols-4 gap-6 text-sm">
+        <div>
+          <div class="font-medium mb-2">Regularien</div>
+          <div class="text-slate-500 space-y-1">
+            <div>EU MDR / IVDR</div>
+            <div>FDA QMSR</div>
+            <div>Health Canada</div>
+            <div>TGA Australia</div>
+            <div>PMDA Japan</div>
+            <div>NMPA China</div>
+          </div>
+        </div>
+        <div>
+          <div class="font-medium mb-2">Standards</div>
+          <div class="text-slate-500 space-y-1">
+            <div>ISO 13485</div>
+            <div>ISO 14971</div>
+            <div>IEC 62304</div>
+            <div>ISO 9001 Vergleich</div>
+          </div>
+        </div>
+        <div>
+          <div class="font-medium mb-2">Patente</div>
+          <div class="text-slate-500 space-y-1">
+            <div>EPO OPS API</div>
+            <div>CPC A61B</div>
+            <div>CPC A61F / A61M</div>
+            <div>G16H Health Informatics</div>
+          </div>
+        </div>
+        <div>
+          <div class="font-medium mb-2">Weitere</div>
+          <div class="text-slate-500 space-y-1">
+            <div>IMDRF</div>
+            <div>Case Law</div>
+            <div>Zulassungen</div>
+            <div>QMS / PMS</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="border-t border-slate-200 py-8 text-center text-sm text-slate-400">
+    HELIX Regulatory Intelligence Platform · Deltaways
+  </footer>
+</body>
+</html>

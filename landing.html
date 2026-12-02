@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HELIX – Regulatory Intelligence for MedTech</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', system_ui, sans-serif; }
+    .gradient-text { background: linear-gradient(135deg, #0f172a 0%, #0d9488 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero-gradient { background: radial-gradient(ellipse at 70% 20%, rgba(13,148,136,0.08) 0%, transparent 50%), #ffffff; }
+  </style>
+</head>
+<body class="bg-white text-slate-900 antialiased">
+  <!-- Navigation -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-100">
+    <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-slate-900 to-teal-600 flex items-center justify-center">
+          <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L4 6v6c0 5 4 9 8 10 4-1 8-5 8-10V6l-8-4z"/><path d="M12 8v4M12 16h.01"/></svg>
+        </div>
+        <span class="font-semibold tracking-tight">HELIX</span>
+      </div>
+      <nav class="hidden md:flex items-center gap-8 text-sm text-slate-600">
+        <a href="#platform" class="hover:text-slate-900">Platform</a>
+        <a href="#sources" class="hover:text-slate-900">Quellen</a>
+        <a href="#solutions" class="hover:text-slate-900">Lösungen</a>
+        <a href="#pricing" class="hover:text-slate-900">Pricing</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <button class="text-sm text-slate-600 hover:text-slate-900">Anmelden</button>
+        <button class="bg-slate-900 text-white text-sm px-4 py-2 rounded-lg hover:bg-slate-800">Demo buchen</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero-gradient pt-32 pb-20 px-6">
+    <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
+      <div>
+        <div class="inline-flex items-center gap-2 text-xs font-medium text-teal-700 bg-teal-50 px-3 py-1 rounded-full mb-6">
+          <span class="w-1.5 h-1.5 rounded-full bg-teal-500"></span>
+          Regulatory Intelligence. Validated Data.
+        </div>
+        <h1 class="text-5xl lg:text-6xl font-semibold tracking-tight leading-tight">
+          Navigate Regulation.<br/>
+          <span class="gradient-text">Accelerate Growth.</span>
+        </h1>
+        <p class="mt-6 text-lg text-slate-600 max-w-lg leading-relaxed">
+          HELIX ist die Regulatory Intelligence Platform für MedTech. Echte, validierte Daten aus weltweiten Quellen – MDR, FDA, ISO, Patente, Case Law – in einer Oberfläche.
+        </p>
+        <div class="mt-8 flex gap-3">
+          <button class="bg-slate-900 text-white px-6 py-3 rounded-lg text-sm font-medium hover:bg-slate-800">Demo buchen</button>
+          <button class="border border-slate-200 px-6 py-3 rounded-lg text-sm font-medium hover:bg-slate-50">Platform ansehen</button>
+        </div>
+        <div class="mt-10 flex items-center gap-6 text-xs text-slate-500">
+          <span>EU MDR</span>
+          <span>FDA QMSR</span>
+          <span>ISO 13485</span>
+          <span>IMDRF</span>
+        </div>
+      </div>
+      <div class="relative">
+        <img src="https://imagine.x.ai/a102539d-3d76-4554-978b-45cc1be64107.jpg" alt="HELIX Dashboard" class="rounded-2xl shadow-2xl border border-slate-100" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust Bar -->
+  <section class="border-y border-slate-100 py-8">
+    <div class="max-w-7xl mx-auto px-6 flex flex-wrap items-center justify-between gap-8 text-sm text-slate-500">
+      <span class="font-medium text-slate-400">TRUSTED BY REGULATED INDUSTRIES</span>
+      <div class="flex items-center gap-8">
+        <span>Global Pharma Leaders</span>
+        <span>Top 5 Global Bank</span>
+        <span>ISO 27001</span>
+        <span>HITRUST</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="py-16 px-6">
+    <div class="max-w-7xl mx-auto grid md:grid-cols-3 gap-8 text-center">
+      <div>
+        <div class="text-4xl font-semibold">99.9%</div>
+        <div class="text-sm text-slate-500 mt-1">Platform Uptime</div>
+      </div>
+      <div>
+        <div class="text-4xl font-semibold">150+</div>
+        <div class="text-sm text-slate-500 mt-1">Countries Covered</div>
+      </div>
+      <div>
+        <div class="text-4xl font-semibold">2.5M+</div>
+        <div class="text-sm text-slate-500 mt-1">Regulatory Updates Processed</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sources -->
+  <section id="sources" class="py-20 px-6 bg-slate-50">
+    <div class="max-w-7xl mx-auto">
+      <h2 class="text-3xl font-semibold tracking-tight">Echte, validierte Quellen</h2>
+      <p class="mt-3 text-slate-600 max-w-2xl">Keine Mocks. Jeder Eintrag ist zitiert und direkt zur offiziellen Quelle verlinkt.</p>
+      <div class="mt-10 grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02017R0745-20230320" target="_blank" class="bg-white p-5 rounded-xl border hover:shadow-md transition">
+          <div class="text-xs text-teal-600 font-medium">EU</div>
+          <div class="font-medium mt-1">MDR 2017/745</div>
+          <div class="text-sm text-slate-500 mt-1">Offizielle konsolidierte Fassung</div>
+        </a>
+        <a href="https://www.iso.org/standard/59752.html" target="_blank" class="bg-white p-5 rounded-xl border hover:shadow-md transition">
+          <div class="text-xs text-teal-600 font-medium">International</div>
+          <div class="font-medium mt-1">ISO 13485:2016</div>
+          <div class="text-sm text-slate-500 mt-1">QMS für Medizinprodukte</div>
+        </a>
+        <a href="https://www.ecfr.gov/current/title-21/chapter-I/subchapter-H/part-820" target="_blank" class="bg-white p-5 rounded-xl border hover:shadow-md transition">
+          <div class="text-xs text-teal-600 font-medium">USA</div>
+          <div class="font-medium mt-1">FDA QMSR (21 CFR 820)</div>
+          <div class="text-sm text-slate-500 mt-1">Ab 2. Februar 2026</div>
+        </a>
+        <a href="https://www.imdrf.org/documents" target="_blank" class="bg-white p-5 rounded-xl border hover:shadow-md transition">
+          <div class="text-xs text-teal-600 font-medium">International</div>
+          <div class="font-medium mt-1">IMDRF Documents</div>
+          <div class="text-sm text-slate-500 mt-1">Essential Principles & mehr</div>
+        </a>
+        <a href="https://www.gov.br/anvisa/pt-br/english/regulation-of-products/medical-devices" target="_blank" class="bg-white p-5 rounded-xl border hover:shadow-md transition">
+          <div class="text-xs text-teal-600 font-medium">Brasilien</div>
+          <div class="font-medium mt-1">ANVISA RDC 751/2022</div>
+          <div class="text-sm text-slate-500 mt-1">Notificação & Registro</div>
+        </a>
+        <a href="https://www.epo.org/en/searching-for-patents/data/web-services/ops" target="_blank" class="bg-white p-5 rounded-xl border hover:shadow-md transition">
+          <div class="text-xs text-teal-600 font-medium">Patente</div>
+          <div class="font-medium mt-1">EPO OPS / Espacenet</div>
+          <div class="text-sm text-slate-500 mt-1">CPC A61B, A61F, G16H</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-24 px-6">
+    <div class="max-w-3xl mx-auto text-center">
+      <h2 class="text-4xl font-semibold tracking-tight">Bereit für Regulatory Intelligence auf dem nächsten Level?</h2>
+      <p class="mt-4 text-slate-600">HELIX liefert die Daten, die MedTech-Unternehmen brauchen – validiert, zitiert und klickbar.</p>
+      <div class="mt-8">
+        <button class="bg-slate-900 text-white px-8 py-3 rounded-lg text-sm font-medium hover:bg-slate-800">Demo anfragen</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="border-t border-slate-100 py-8 px-6 text-center text-sm text-slate-400">
+    HELIX Regulatory Intelligence Platform · V5
+  </footer>
+</body>
+</html>

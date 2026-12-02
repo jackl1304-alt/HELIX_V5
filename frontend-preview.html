@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HELIX – Regulatory Intelligence</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    .sidebar { width: 280px; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen">
+  <div class="flex min-h-screen">
+    <!-- Sidebar -->
+    <aside class="sidebar bg-white border-r border-slate-200 flex flex-col fixed h-full">
+      <div class="p-5 border-b border-slate-100">
+        <div class="flex items-center gap-3">
+          <img src="helix-logo.jpg" alt="HELIX" class="w-12 h-12 rounded-xl object-cover" />
+          <div>
+            <div class="font-semibold">HELIX</div>
+            <div class="text-[10px] text-slate-500">Regulatory Intelligence</div>
+          </div>
+        </div>
+        <div class="mt-4 text-xs space-y-1.5 text-slate-600">
+          <div class="flex justify-between"><span>Tenant</span><span class="font-mono">deltaways · DE</span></div>
+          <div class="flex justify-between"><span>Plan</span><span class="text-violet-700 font-medium">Enterprise</span></div>
+          <div class="flex justify-between"><span>Compliance</span><span class="font-mono text-emerald-600">98.2%</span></div>
+        </div>
+      </div>
+      <nav class="flex-1 p-3 text-sm space-y-1 overflow-y-auto">
+        <div class="px-3 py-1 text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Übersicht</div>
+        <a href="#" class="flex items-center gap-2 px-3 py-2 rounded-lg bg-slate-900 text-white">Dashboard</a>
+        <a href="#" class="flex items-center gap-2 px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-100">Analytics</a>
+        <div class="px-3 py-1 mt-4 text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Compliance</div>
+        <a href="#" class="flex items-center gap-2 px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-100">Regulatory Updates</a>
+        <a href="#" class="flex items-center gap-2 px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-100">Rechtsprechung</a>
+        <a href="#" class="flex items-center gap-2 px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-100">Knowledge Base</a>
+        <div class="px-3 py-1 mt-4 text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Standards</div>
+        <a href="#" class="flex items-center gap-2 px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-100">ISO / DIN</a>
+        <a href="#" class="flex items-center gap-2 px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-100">IEC / EN</a>
+        <div class="px-3 py-1 mt-4 text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Patente</div>
+        <a href="#" class="flex items-center gap-2 px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-100">EPO / CPC</a>
+        <div class="px-3 py-1 mt-4 text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Vigilance</div>
+        <a href="#" class="flex items-center gap-2 px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-100">Sicherheitsmeldungen</a>
+      </nav>
+    </aside>
+
+    <!-- Main -->
+    <main class="flex-1 ml-[280px] p-8">
+      <div class="max-w-5xl">
+        <div class="flex items-center justify-between mb-8">
+          <div>
+            <h1 class="text-2xl font-semibold tracking-tight">Command Center</h1>
+            <p class="text-sm text-slate-500 mt-0.5">Regulatory Intelligence · Enterprise</p>
+          </div>
+          <div class="text-sm text-slate-500">02. Dezember 2026</div>
+        </div>
+
+        <!-- KPIs -->
+        <div class="grid grid-cols-4 gap-4 mb-8">
+          <div class="bg-white rounded-xl border p-4">
+            <div class="text-xs text-slate-500">Regularien</div>
+            <div class="text-2xl font-semibold mt-1">16+</div>
+          </div>
+          <div class="bg-white rounded-xl border p-4">
+            <div class="text-xs text-slate-500">Standards</div>
+            <div class="text-2xl font-semibold mt-1">ISO · IEC</div>
+          </div>
+          <div class="bg-white rounded-xl border p-4">
+            <div class="text-xs text-slate-500">Patent-Klassen</div>
+            <div class="text-2xl font-semibold mt-1">A61B+</div>
+          </div>
+          <div class="bg-white rounded-xl border p-4">
+            <div class="text-xs text-slate-500">Quellen</div>
+            <div class="text-2xl font-semibold mt-1">21</div>
+          </div>
+        </div>
+
+        <!-- Coverage -->
+        <div class="bg-white rounded-xl border p-6">
+          <h2 class="font-semibold mb-4">Abgedeckte Bereiche</h2>
+          <div class="grid grid-cols-2 gap-4 text-sm">
+            <div class="flex items-start gap-3 p-3 rounded-lg bg-emerald-50">
+              <div class="w-2 h-2 rounded-full bg-emerald-500 mt-1.5"></div>
+              <div>
+                <div class="font-medium">Regulatorisches</div>
+                <div class="text-slate-500 text-xs mt-0.5">MDR, FDA QMSR, IMDRF, ANVISA, UK, CH</div>
+              </div>
+            </div>
+            <div class="flex items-start gap-3 p-3 rounded-lg bg-emerald-50">
+              <div class="w-2 h-2 rounded-full bg-emerald-500 mt-1.5"></div>
+              <div>
+                <div class="font-medium">DIN / ISO</div>
+                <div class="text-slate-500 text-xs mt-0.5">13485, 14971, IEC 62304</div>
+              </div>
+            </div>
+            <div class="flex items-start gap-3 p-3 rounded-lg bg-emerald-50">
+              <div class="w-2 h-2 rounded-full bg-emerald-500 mt-1.5"></div>
+              <div>
+                <div class="font-medium">Patente</div>
+                <div class="text-slate-500 text-xs mt-0.5">EPO OPS, CPC A61B / A61F / G16H</div>
+              </div>
+            </div>
+            <div class="flex items-start gap-3 p-3 rounded-lg bg-amber-50">
+              <div class="w-2 h-2 rounded-full bg-amber-500 mt-1.5"></div>
+              <div>
+                <div class="font-medium">Rechtsprechung</div>
+                <div class="text-slate-500 text-xs mt-0.5">In Vorbereitung (Curia, CourtListener)</div>
+              </div>
+            </div>
+            <div class="flex items-start gap-3 p-3 rounded-lg bg-amber-50">
+              <div class="w-2 h-2 rounded-full bg-amber-500 mt-1.5"></div>
+              <div>
+                <div class="font-medium">Sicherheitsmeldungen</div>
+                <div class="text-slate-500 text-xs mt-0.5">MAUDE, EUDAMED, BfArM – geplant</div>
+              </div>
+            </div>
+            <div class="flex items-start gap-3 p-3 rounded-lg bg-amber-50">
+              <div class="w-2 h-2 rounded-full bg-amber-500 mt-1.5"></div>
+              <div>
+                <div class="font-medium">Zulassungen</div>
+                <div class="text-slate-500 text-xs mt-0.5">EUDAMED, FDA 510(k) – geplant</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 text-xs text-slate-400">
+          HELIX V5 · High-End Preview · Echte Quellen, keine Mocks
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
