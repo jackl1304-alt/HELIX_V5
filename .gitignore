@@ -1,5 +1,12 @@
 node_modules/
 .next/
+.turbo/
 *.log
-.env*
+*.tsbuildinfo
+.env
+.env.local
+.env.development
+.env.production
+.env*.local
+!.env.example
 .DS_Store

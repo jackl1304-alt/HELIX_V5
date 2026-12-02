@@ -191,15 +191,44 @@ export const realRegulations = [
     clauses: []
   },
   {
-    title: "Swiss Medical Devices Ordinance (MedDO)",
+    title: "Swiss Medical Devices Ordinance (MedDO / MepV)",
     code: "MedDO SR 812.213",
-    version: "2020, amended",
+    version: "of 1 July 2020, in force 26 May 2021",
     jurisdiction: "Switzerland",
     officialUrl: "https://www.fedlex.admin.ch/eli/cc/2020/552/en",
+    eliOrIdentifier: "https://www.fedlex.admin.ch/eli/cc/2020/552",
+    effectiveDate: new Date("2021-05-26"),
     status: "In force",
-    summary: "Swiss medical device framework aligned with EU MDR. Requires Swiss Authorized Representative (CH-REP) for foreign manufacturers. Economic operators and devices registered in swissdamed. CE marking recognized.",
-    sourceCitation: "Medical Devices Ordinance of 1 July 2020 (MedDO), SR 812.213. Swissmedic.",
-    clauses: []
+    summary: "Swiss ordinance on medical devices, SR 812.213, aligned with the EU MDR and applied as an independent regime. Foreign manufacturers need a Swiss authorised representative. Economic operators register in swissdamed. CE marking is recognised. Swissmedic runs market surveillance and materiovigilance.",
+    sourceCitation: "Medical Devices Ordinance of 1 July 2020 (MedDO; MepV), SR 812.213. Fedlex, CC 2020 552. Swissmedic.",
+    clauses: [
+      {
+        number: "Art. 51",
+        title: "Authorised representative",
+        content: "A manufacturer established outside Switzerland designates an authorised representative in Switzerland before placing devices on the market.",
+        officialReference: "Art. 51 MedDO, SR 812.213"
+      }
+    ]
+  },
+  {
+    title: "Swiss Ordinance on In Vitro Diagnostic Medical Devices (IvDO / IvDV)",
+    code: "IvDO SR 812.219",
+    version: "of 4 May 2022, in force 25 May 2022",
+    jurisdiction: "Switzerland",
+    officialUrl: "https://www.fedlex.admin.ch/eli/cc/2022/291/en",
+    eliOrIdentifier: "https://www.fedlex.admin.ch/eli/cc/2022/291",
+    effectiveDate: new Date("2022-05-25"),
+    status: "In force",
+    summary: "Swiss ordinance on in vitro diagnostic medical devices and their accessories, SR 812.219. It follows the IVDR structure and leaves general laboratory and research-use-only products outside its scope unless the manufacturer intends them for in vitro diagnostic examination. Devices that combine an IVD with a medical device under the MedDO are covered by the IvDO only for the IVD part.",
+    sourceCitation: "Ordinance of 4 May 2022 on In Vitro Diagnostic Medical Devices (IvDO; IvDV), SR 812.219. AS 2022 291. Fedlex.",
+    clauses: [
+      {
+        number: "Art. 1",
+        title: "Scope",
+        content: "The ordinance applies to in vitro diagnostic medical devices and accessories as defined in its Article 3.",
+        officialReference: "Art. 1 IvDO, SR 812.219"
+      }
+    ]
   },
   {
     title: "IMDRF Essential Principles of Safety and Performance (N47)",
@@ -211,8 +240,37 @@ export const realRegulations = [
     summary: "Harmonized essential principles of safety and performance for medical devices and IVDs. Fundamental design and manufacturing requirements applicable throughout the life cycle. Used by multiple regulatory authorities as reference.",
     sourceCitation: "IMDRF/GRRP WG/N47 FINAL:2024 (Edition 2). International Medical Device Regulators Forum.",
     clauses: []
+  },
+  {
+    title: "Regulation (EU) 2017/746 on in vitro diagnostic medical devices (IVDR)",
+    code: "EU 2017/746",
+    version: "Original, application from 26 May 2022",
+    jurisdiction: "EU",
+    officialUrl: "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32017R0746",
+    eliOrIdentifier: "http://data.europa.eu/eli/reg/2017/746/oj",
+    effectiveDate: new Date("2022-05-26"),
+    status: "In force",
+    summary: "Lays down rules for placing on the market, making available and putting into service in vitro diagnostic medical devices for human use and their accessories in the Union. Replaces Directive 98/79/EC. Devices are classed A to D. Classes B, C and D require a notified body. Application started on 26 May 2022, with later transitional rules for certain legacy devices.",
+    fullTextExcerpt: "This Regulation lays down rules concerning the placing on the market, making available on the market or putting into service of in vitro diagnostic medical devices for human use and accessories for such devices in the Union. (Article 1(1))",
+    sourceCitation: "Regulation (EU) 2017/746 of the European Parliament and of the Council of 5 April 2017 on in vitro diagnostic medical devices. OJ L 117, 5.5.2017.",
+    clauses: [
+      {
+        number: "Article 1",
+        title: "Subject matter and scope",
+        content: "Rules for placing on the market and putting into service of in vitro diagnostic medical devices and their accessories.",
+        officialReference: "Article 1(1) IVDR"
+      },
+      {
+        number: "Annex VIII",
+        title: "Classification rules",
+        content: "IVDs are divided into classes A, B, C and D according to intended purpose and the risk to the patient and to public health.",
+        officialReference: "Annex VIII IVDR"
+      }
+    ]
   }
 ];
+
+export const realGuidanceDocuments = [
   {
     reference: "MDCG 2021-24",
     title: "Guidance on classification of medical devices",
@@ -221,6 +279,33 @@ export const realRegulations = [
     publicationDate: new Date("2021-10-04"),
     summary: "Provides guidance on the application of the classification rules in Annex VIII of the MDR. Includes synoptic diagrams for non-invasive, invasive and active devices.",
     relatedTo: "MDR"
+  },
+  {
+    reference: "MU600_00_016",
+    title: "Obligations of economic operators in Switzerland",
+    jurisdiction: "Switzerland",
+    officialUrl: "https://www.swissmedic.ch/swissmedic/en/home/medical-devices/market-access/ch-rep.html",
+    publicationDate: new Date("2026-10-26"),
+    summary: "Swissmedic information sheet MU600_00_016, version 8.0, valid from 26 October 2026. It sets out the obligations of the Swiss authorised representative, the importer and the distributor under the MedDO and the IvDO, including the written mandate, the PRRC and the CHRN registration.",
+    relatedTo: "MedDO, IvDO"
+  },
+  {
+    reference: "MU680_50_012",
+    title: "Online help for the medical-device publication service",
+    jurisdiction: "Switzerland",
+    officialUrl: "https://www.swissmedic.ch/dam/swissmedic/en/dokumente/medizinprodukte/mep_urr/mu680_50_012d_mb_online-hilfefuermep-publikationsservice.pdf.download.pdf/MU680_50_012e_WL_Online_help_MD_publication_service.pdf",
+    publicationDate: new Date("2026-02-09"),
+    summary: "Swissmedic working document MU680_50_012, version 1.2, valid from 9 February 2026. It explains the public FSCA list: publication date, manufacturer, trade name, the case number Vk_YYYYMMDD_xx and the Swissmedic reference.",
+    relatedTo: "MedDO, IvDO"
+  },
+  {
+    reference: "Swissmedic FSCA list",
+    title: "List of Field Safety Corrective Actions",
+    jurisdiction: "Switzerland",
+    officialUrl: "https://www.swissmedic.ch/en/product-safety/medical-device-safety/FSCA-Liste",
+    publicationDate: new Date("2026-02-09"),
+    summary: "Swissmedic publishes Field Safety Notices for devices on the Swiss or Liechtenstein market in the form supplied by the manufacturer. The machine-readable export of that list is the source of the vigilance import.",
+    relatedTo: "MedDO, IvDO"
   }
 ];
 
