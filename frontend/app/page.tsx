@@ -12,6 +12,12 @@ const areas = [
   { href: "/regulations", title: "Regularien", text: "Bibliothek plus eigene, zitierte Regularien." },
   { href: "/knowledge", title: "Knowledge Base", text: "Offizielle Texte, Guidance und Zulassungswege." },
   { href: "/patents", title: "EPO Patente", text: "OPS, sobald Schlüssel da sind. Sonst Espacenet." },
+  { href: "/vigilance", title: "Vigilanz", text: "MAUDE live, BfArM, MHRA und EUDAMED." },
+  { href: "/cases", title: "Rechtsprechung", text: "EuGH und BGH, mit amtlicher Fundstelle." },
+  { href: "/approvals", title: "Zulassungen", text: "Interner Tracker, inklusive IVDR-Vorbereitung." },
+  { href: "/projects", title: "Projektakten", text: "Dateien und Notizen in der Datenbank." },
+  { href: "/search", title: "Suche", text: "Volltext über Regularien, Fälle, Vigilanz, Patente." },
+  { href: "/assistant", title: "Assistent", text: "Antworten aus der Wissensbasis, mit Modell wenn ein Schlüssel gesetzt ist." },
   { href: "/workflows", title: "Workflows", text: "Prüfschritte der Demo-Organisation." },
   { href: "/audit", title: "Audit Trail", text: "Wer hat was angelegt oder geändert." },
 ];
@@ -36,9 +42,14 @@ export default async function LandingPage() {
               Quellen
             </a>
           </nav>
-          <Link href="/dashboard" className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800">
-            Zur App
-          </Link>
+          <div className="flex items-center gap-3">
+            <Link href="/login" className="text-sm text-slate-600 hover:text-slate-900">
+              Anmelden
+            </Link>
+            <Link href="/dashboard" className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800">
+              Zur App
+            </Link>
+          </div>
         </div>
       </header>
 

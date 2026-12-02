@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import type { EpoSearchResponse, EpoSearchResult } from "@/lib/epo";
+import { currentAccess } from "@/lib/access";
 import { searchEpoOps } from "@/lib/epo";
 import { prisma } from "@/lib/prisma";
 
@@ -41,6 +42,15 @@ export async function searchEpoPatents(cqlQuery: string, range = "1-10"): Promis
   const response = await searchEpoOps(cqlQuery, range);
   if (response.source !== "epo-ops" || response.results.length === 0) {
     return { ...response, stored: 0 };
+  }
+
+  const access = await currentAccess();
+  if (!access.canWrite) {
+    return {
+      ...response,
+      stored: 0,
+      message: [response.message, "Leser sehen die Treffer, speichern sie aber nicht."].filter(Boolean).join(" "),
+    };
   }
 
   try {

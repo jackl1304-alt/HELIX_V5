@@ -1,6 +1,8 @@
+import bcrypt from "bcryptjs";
 import { config as loadEnv } from "dotenv";
 import { resolve } from "node:path";
 import { STARTER_WORKFLOWS } from "../lib/workflow";
+import { seedPlatform } from "./platform-seed";
 import {
   realApprovalPathways,
   realGuidanceDocuments,
@@ -35,10 +37,11 @@ async function main() {
 
   try {
     const email = process.env.HELIX_ACTOR_EMAIL?.trim() || "marco@helix.local";
+    const passwordHash = await bcrypt.hash("helix-local", 10);
     const user = await prisma.user.upsert({
       where: { email },
-      update: { name: "Marco" },
-      create: { email, name: "Marco" },
+      update: { name: "Marco", passwordHash },
+      create: { email, name: "Marco", passwordHash },
     });
 
     let organization = await prisma.organization.findFirst({ where: { name: "HELIX Demo" } });
@@ -56,6 +59,17 @@ async function main() {
         create: { role: "ADMIN", userId: user.id, organizationId: organization.id },
       });
     }
+
+    const viewer = await prisma.user.upsert({
+      where: { email: "viewer@helix.local" },
+      update: { name: "Leser", passwordHash },
+      create: { email: "viewer@helix.local", name: "Leser", passwordHash },
+    });
+    await prisma.membership.upsert({
+      where: { userId_organizationId: { userId: viewer.id, organizationId: organization.id } },
+      update: { role: "VIEWER" },
+      create: { role: "VIEWER", userId: viewer.id, organizationId: organization.id },
+    });
 
     for (const entry of realRegulations as SeedRegulation[]) {
       const clauses = (entry.clauses ?? []).map((clause) => ({
@@ -150,6 +164,8 @@ async function main() {
         },
       });
     }
+
+    await seedPlatform(prisma, organization.id, user.id);
 
     const [regulations, guidance, pathways, workflows] = await Promise.all([
       prisma.regulation.count({ where: { organizationId: null } }),

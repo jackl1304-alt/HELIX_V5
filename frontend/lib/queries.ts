@@ -12,7 +12,7 @@ export async function listOrganizations() {
 
 export async function loadDashboard() {
   const email = actorEmail();
-  const [regulationCount, workflows, organizationCount, jurisdictionRows, recent, organizations, actor, patentCount] =
+  const [regulationCount, workflows, organizationCount, jurisdictionRows, recent, organizations, actor, patentCount, vigilanceCount, caseCount, approvalCount, unreadAlerts] =
     await Promise.all([
       prisma.regulation.count(),
       prisma.workflow.findMany({ select: { status: true } }),
@@ -24,8 +24,12 @@ export async function loadDashboard() {
         include: { organization: { select: { name: true } } },
       }),
       listOrganizations(),
-      prisma.user.findUnique({ where: { email }, select: { name: true, email: true } }),
+      prisma.user.findUnique({ where: { email }, select: { id: true, name: true, email: true } }),
       prisma.patentReference.count(),
+      prisma.vigilanceReport.count(),
+      prisma.caseLaw.count(),
+      prisma.approval.count(),
+      prisma.alert.count({ where: { user: { email }, readAt: null } }),
     ]);
 
   return {
@@ -39,6 +43,10 @@ export async function loadDashboard() {
     actor,
     actorEmail: email,
     patentCount,
+    vigilanceCount,
+    caseCount,
+    approvalCount,
+    unreadAlerts,
   };
 }
 

@@ -3,7 +3,8 @@
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import type { ActionResult } from "@/lib/action-result";
-import { ActorMissingError, getActor } from "@/lib/actor";
+import { notifyUsers } from "@/lib/alerts";
+import { ActorMissingError, ForbiddenError, getActor } from "@/lib/actor";
 import { prisma } from "@/lib/prisma";
 import { WORKFLOW_STATUSES } from "@/lib/workflow";
 
@@ -39,7 +40,9 @@ function zodMessage(error: z.ZodError): string {
 
 function failure(error: unknown): ActionResult {
   console.error(error);
-  if (error instanceof ActorMissingError) return { ok: false, message: error.message };
+  if (error instanceof ActorMissingError || error instanceof ForbiddenError) {
+    return { ok: false, message: error.message };
+  }
   return { ok: false, message: "Speichern fehlgeschlagen. Läuft die Datenbank?" };
 }
 
@@ -123,11 +126,18 @@ export async function createRegulation(
         userId: actor.id,
       },
     });
+    await notifyUsers({
+      title: `Neue Regulierung ${regulation.code}`,
+      body: regulation.title,
+      kind: "REGULATION",
+      href: "/regulations",
+    });
     revalidatePath("/dashboard");
     revalidatePath("/regulations");
     revalidatePath("/knowledge");
     revalidatePath("/");
     revalidatePath("/audit");
+    revalidatePath("/alerts");
     return { ok: true, message: `Regulierung „${regulation.code}“ gespeichert.` };
   } catch (error) {
     return failure(error);

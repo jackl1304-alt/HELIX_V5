@@ -1,6 +1,9 @@
+import Link from "next/link";
 import { OrganizationForm, RegulationForm } from "@/components/forms";
 import { DbBanner } from "@/components/db-banner";
 import { StatusBadge } from "@/components/status-badge";
+import { WriteOnly } from "@/components/write-only";
+import { currentAccess, roleLabel } from "@/lib/access";
 import { readDb } from "@/lib/db";
 import { loadDashboard } from "@/lib/queries";
 
@@ -8,15 +11,16 @@ export const metadata = { title: "Dashboard" };
 
 export default async function DashboardPage() {
   const { data, error } = await readDb(loadDashboard);
+  const access = await currentAccess();
 
   return (
     <div className="space-y-8">
       <div>
         <h1 className="text-3xl font-semibold tracking-tight">Dashboard</h1>
         <p className="mt-1 text-slate-500">
-          {data?.actor
-            ? `Aktionen werden bis zur Anmeldung als ${data.actor.name ?? "Benutzer"} (${data.actor.email}) protokolliert.`
-            : `Aktionen laufen über ${data?.actorEmail ?? "den Seed-Benutzer"}, sobald die Datenbank steht.`}
+          {access.session?.user
+            ? `Angemeldet als ${access.session.user.name ?? access.session.user.email} (${roleLabel(access.session.user.role)}).`
+            : "Nicht angemeldet."}
         </p>
       </div>
 
@@ -27,6 +31,10 @@ export default async function DashboardPage() {
         <Stat label="Offene Workflows" value={data?.openWorkflows ?? 0} hint={`${data?.workflowCount ?? 0} insgesamt`} />
         <Stat label="Organisationen" value={data?.organizationCount ?? 0} />
         <Stat label="Jurisdiktionen" value={data?.jurisdictionCount ?? 0} hint={`${data?.patentCount ?? 0} Patentverweise`} />
+        <Stat label="Vigilanz" value={data?.vigilanceCount ?? 0} hint="MAUDE, BfArM, MHRA, EUDAMED" href="/vigilance" />
+        <Stat label="Entscheidungen" value={data?.caseCount ?? 0} hint="EuGH und BGH" href="/cases" />
+        <Stat label="Zulassungen" value={data?.approvalCount ?? 0} hint="Interner Tracker" href="/approvals" />
+        <Stat label="Ungelesen" value={data?.unreadAlerts ?? 0} hint="Hinweise" href="/alerts" />
       </div>
 
       <section className="rounded-xl border bg-white p-6">
@@ -55,23 +63,33 @@ export default async function DashboardPage() {
       <div className="grid gap-8 lg:grid-cols-2">
         <section className="rounded-xl border bg-white p-6">
           <h2 className="mb-4 font-semibold">Neue Organisation</h2>
-          <OrganizationForm />
+          <WriteOnly>
+            <OrganizationForm />
+          </WriteOnly>
         </section>
         <section className="rounded-xl border bg-white p-6">
           <h2 className="mb-4 font-semibold">Neue Regulierung</h2>
-          <RegulationForm organizations={data?.organizations ?? []} />
+          <WriteOnly>
+            <RegulationForm organizations={data?.organizations ?? []} />
+          </WriteOnly>
         </section>
       </div>
     </div>
   );
 }
 
-function Stat({ label, value, hint }: { label: string; value: number; hint?: string }) {
-  return (
-    <div className="rounded-xl border bg-white p-5 shadow-sm">
+function Stat({ label, value, hint, href }: { label: string; value: number; hint?: string; href?: string }) {
+  const body = (
+    <>
       <p className="text-sm text-slate-500">{label}</p>
       <p className="mt-2 text-3xl font-semibold tracking-tight">{value}</p>
       {hint ? <p className="mt-1 text-xs text-slate-400">{hint}</p> : null}
-    </div>
+    </>
+  );
+  if (!href) return <div className="rounded-xl border bg-white p-5 shadow-sm">{body}</div>;
+  return (
+    <Link href={href} className="rounded-xl border bg-white p-5 shadow-sm hover:border-teal-600">
+      {body}
+    </Link>
   );
 }

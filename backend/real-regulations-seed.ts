@@ -211,6 +211,33 @@ export const realRegulations = [
     summary: "Harmonized essential principles of safety and performance for medical devices and IVDs. Fundamental design and manufacturing requirements applicable throughout the life cycle. Used by multiple regulatory authorities as reference.",
     sourceCitation: "IMDRF/GRRP WG/N47 FINAL:2024 (Edition 2). International Medical Device Regulators Forum.",
     clauses: []
+  },
+  {
+    title: "Regulation (EU) 2017/746 on in vitro diagnostic medical devices (IVDR)",
+    code: "EU 2017/746",
+    version: "Original, application from 26 May 2022",
+    jurisdiction: "EU",
+    officialUrl: "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32017R0746",
+    eliOrIdentifier: "http://data.europa.eu/eli/reg/2017/746/oj",
+    effectiveDate: new Date("2022-05-26"),
+    status: "In force",
+    summary: "Lays down rules for placing on the market, making available and putting into service in vitro diagnostic medical devices for human use and their accessories in the Union. Replaces Directive 98/79/EC. Devices are classed A to D. Classes B, C and D require a notified body. Application started on 26 May 2022, with later transitional rules for certain legacy devices.",
+    fullTextExcerpt: "This Regulation lays down rules concerning the placing on the market, making available on the market or putting into service of in vitro diagnostic medical devices for human use and accessories for such devices in the Union. (Article 1(1))",
+    sourceCitation: "Regulation (EU) 2017/746 of the European Parliament and of the Council of 5 April 2017 on in vitro diagnostic medical devices. OJ L 117, 5.5.2017.",
+    clauses: [
+      {
+        number: "Article 1",
+        title: "Subject matter and scope",
+        content: "Rules for placing on the market and putting into service of in vitro diagnostic medical devices and their accessories.",
+        officialReference: "Article 1(1) IVDR"
+      },
+      {
+        number: "Annex VIII",
+        title: "Classification rules",
+        content: "IVDs are divided into classes A, B, C and D according to intended purpose and the risk to the patient and to public health.",
+        officialReference: "Annex VIII IVDR"
+      }
+    ]
   }
 ];
 

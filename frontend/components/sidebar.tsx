@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { FileSearch, GitBranch, LayoutDashboard, Library, Scale, ScrollText } from "lucide-react";
+import { Bell, Bot, ClipboardList, FileSearch, FolderOpen, GitBranch, LayoutDashboard, Library, Scale, ScrollText, Search, ShieldAlert } from "lucide-react";
 import { LogoMark } from "@/components/logo-mark";
 
 const links = [
@@ -10,6 +10,13 @@ const links = [
   { href: "/regulations", label: "Regularien", icon: Scale },
   { href: "/knowledge", label: "Knowledge Base", icon: Library },
   { href: "/patents", label: "EPO Patente", icon: FileSearch },
+  { href: "/vigilance", label: "Vigilanz", icon: ShieldAlert },
+  { href: "/cases", label: "Rechtsprechung", icon: Scale },
+  { href: "/approvals", label: "Zulassungen", icon: ClipboardList },
+  { href: "/projects", label: "Projektakten", icon: FolderOpen },
+  { href: "/alerts", label: "Hinweise", icon: Bell },
+  { href: "/search", label: "Suche", icon: Search },
+  { href: "/assistant", label: "Assistent", icon: Bot },
   { href: "/workflows", label: "Workflows", icon: GitBranch },
   { href: "/audit", label: "Audit Trail", icon: ScrollText },
 ];

@@ -22,7 +22,7 @@ DATABASE_URL="postgresql://…neon…/helix?sslmode=require" npx prisma migrate 
 DATABASE_URL="postgresql://…neon…/helix?sslmode=require" npx prisma db seed
 ```
 
-`migrate deploy` legt die Tabellen an. `db seed` schreibt Regularien, Guidance, Zulassungswege, die Organisation HELIX Demo, den Benutzer Marco und die übrigen Stammdaten. Der Seed ist wiederholbar.
+`migrate deploy` legt die Tabellen an, einschließlich Vigilanz, Zulassungen, Projekte und Hinweise. `db seed` schreibt Regularien (darunter die IVDR), Guidance, Zulassungswege, die Organisation HELIX Demo, die Konten, Vigilanz, Rechtsprechung, interne Zulassungsvorgänge, Projektakten und Hinweise. Der Seed ist wiederholbar und setzt die Demo-Passwörter auf `helix-local` zurück.
 
 Der Vercel-Build führt **kein** Migrate und **kein** Seed aus. Er führt `prisma generate` aus (`prebuild` von `npm run build`), damit der Client zum Schema passt.
 
@@ -33,15 +33,15 @@ Der Vercel-Build führt **kein** Migrate und **kein** Seed aus. Er führt `prism
 3. Root Directory: Repository-Root (`.`)
 4. Build und Install kommen aus `vercel.json`:
    - Install: `cd frontend && npm install`
-   - Build: `cd frontend && npm install && npm run build`
+   - Build: `cd frontend && npm run build`
    - Output: `frontend/.next`
 5. Environment Variables (Production und Preview):
 
 | Variable | Pflicht | Bedeutung |
 | --- | --- | --- |
 | `DATABASE_URL` | ja | Neon, pooled, mit `sslmode=require` |
-| `NEXTAUTH_SECRET` | ja | Langes Zufallsgeheimnis. Auth.js liest das, ersatzweise `AUTH_SECRET`. |
-| `NEXTAUTH_URL` | ja | Öffentliche URL, z. B. `https://<projekt>.vercel.app`. Auth.js liest ersatzweise `AUTH_URL`. |
+| `NEXTAUTH_SECRET` | ja | Langes Zufallsgeheimnis. next-auth 4 liest `NEXTAUTH_SECRET`. Fehlt es, nimmt der Code `AUTH_SECRET`. |
+| `NEXTAUTH_URL` | ja | Öffentliche URL, z. B. `https://<projekt>.vercel.app`. next-auth 4 liest `NEXTAUTH_URL`. |
 | `HELIX_ACTOR_EMAIL` | nein | Seed-Benutzer, Standard `marco@helix.local` |
 | `EPO_OPS_CONSUMER_KEY` | nein | EPO OPS. Ohne Key verlinkt die Patentsuche Espacenet. |
 | `EPO_OPS_CONSUMER_SECRET` | nein | EPO OPS |

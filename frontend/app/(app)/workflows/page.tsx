@@ -1,4 +1,5 @@
 import { WorkflowForm, WorkflowStatusForm } from "@/components/forms";
+import { WriteOnly } from "@/components/write-only";
 import { DbBanner } from "@/components/db-banner";
 import { StatusBadge } from "@/components/status-badge";
 import { readDb } from "@/lib/db";
@@ -30,7 +31,9 @@ export default async function WorkflowsPage() {
               </div>
               <StatusBadge status={workflow.status} />
             </div>
-            <WorkflowStatusForm id={workflow.id} status={workflow.status} />
+            <WriteOnly>
+              <WorkflowStatusForm id={workflow.id} status={workflow.status} />
+            </WriteOnly>
           </li>
         ))}
         {(workflows.data?.length ?? 0) === 0 && (
@@ -42,7 +45,9 @@ export default async function WorkflowsPage() {
 
       <section className="max-w-3xl rounded-xl border bg-white p-6">
         <h2 className="mb-4 font-semibold">Neuer Workflow</h2>
-        <WorkflowForm organizations={organizations.data ?? []} />
+        <WriteOnly>
+          <WorkflowForm organizations={organizations.data ?? []} />
+        </WriteOnly>
       </section>
     </div>
   );

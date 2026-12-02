@@ -51,15 +51,21 @@ Vorlage: `.env.example`. Next.js und Prisma lesen `frontend/.env`.
 | Variable | Pflicht | Bedeutung |
 | --- | --- | --- |
 | `DATABASE_URL` | ja | PostgreSQL, z. B. `postgresql://helix:helix@localhost:5432/helix?schema=public` |
-| `HELIX_ACTOR_EMAIL` | nein | Benutzer für Audit-Einträge, bis es eine Anmeldung gibt. Standard `marco@helix.local`, wird beim Seed angelegt. |
+| `HELIX_ACTOR_EMAIL` | nein | Seed-Admin, Standard `marco@helix.local`. Passwort nach dem Seed: `helix-local`. |
+| `NEXTAUTH_SECRET` | ja, sobald jemand sich anmeldet | Geheimnis für next-auth 4. Lokal steht ein Platzhalter in `.env.example`. |
+| `NEXTAUTH_URL` | ja, für die Anmeldung | Lokal `http://localhost:3000`. In Vercel die öffentliche URL. |
 | `EPO_OPS_CONSUMER_KEY` | nein | Consumer Key von [developers.epo.org](https://developers.epo.org/) |
 | `EPO_OPS_CONSUMER_SECRET` | nein | Consumer Secret. Ohne beide Werte verlinkt die Patentsuche auf Espacenet und erfindet keine Treffer. |
+| `OPENFDA_API_KEY` | nein | Höheres Kontingent für MAUDE. Ohne Key bleibt die öffentliche openFDA-API nutzbar. |
+| `HELIX_AI_API_KEY` | nein | OpenAI-kompatibler Schlüssel. Ohne Schlüssel antwortet der Assistent nur mit Treffern. |
+| `HELIX_AI_BASE_URL` | nein | Standard `https://api.openai.com/v1` |
+| `HELIX_AI_MODEL` | nein | Standard `gpt-4o-mini` |
 
 ## Daten
 
 `npm run db:setup` erzeugt den Prisma-Client, spielt `frontend/prisma/migrations` ein und schreibt `backend/real-regulations-seed.ts` in die globale Wissensbasis (Regularien, MDCG-Guidance, Zulassungswege). Der Lauf ist wiederholbar und aktualisiert diese globalen Einträge anhand des Codes.
 
-Zusätzlich legt der Seed die Organisation **HELIX Demo**, den Benutzer **Marco** und drei Arbeits-Workflows an. Die Workflows sind interne Startpunkte, keine behördlichen Datensätze. Eigene Workflows bleiben beim erneuten Seed erhalten.
+Zusätzlich legt der Seed die Organisation **HELIX Demo**, die Konten **marco@helix.local** (Admin) und **viewer@helix.local** (Leser), drei Arbeits-Workflows, Vigilanzmeldungen, EuGH- und BGH-Entscheidungen, interne Zulassungsvorgänge, Projektakten und Hinweise an. Passwort beider Konten: `helix-local`. Ein erneuter Seed setzt diese Passwörter zurück. Die Workflows und Zulassungsvorgänge sind interne Startpunkte, keine behördlichen Datensätze. Eigene Workflows bleiben beim erneuten Seed erhalten.
 
 Schema (eine Quelle): `frontend/prisma/schema.prisma`. Neon und Vercel: `docs/VERCEL_NEON_SETUP.md`.
 
@@ -73,4 +79,6 @@ npm run db:setup     # generate, migrate, seed
 
 ## Noch offen
 
-Gegen `docs/COVERAGE_MATRIX.md` fehlen in der laufenden App vor allem Rechtsprechung, Vigilance (MAUDE, EUDAMED, BfArM, MHRA), laufende Zulassungen, Projektakten, Alerts, Volltextsuche und Assistenten. Anmeldung und Rollen stehen im Schema, sind aber noch nicht angebunden. Das NestJS-Backend aus `docs/ARCHITECTURE.md` ist nicht Teil dieses Stands.
+Anmeldung läuft über next-auth 4 mit E-Mail und Passwort. Rollen aus dem Schema steuern das Schreiben: Admin, Regulatory Manager und Compliance dürfen speichern, Leser nicht. Vigilanz, Rechtsprechung, Zulassungstracker, Projektakten, Hinweise, Volltextsuche und der Assistent sind angebunden.
+
+Gegen `docs/COVERAGE_MATRIX.md` und `docs/ARCHITECTURE.md` bleiben das NestJS-Backend, OpenSearch und SSO jenseits der Anmeldung mit Passwort offen.

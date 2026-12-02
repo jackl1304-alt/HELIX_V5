@@ -1,4 +1,5 @@
 import { RegulationForm } from "@/components/forms";
+import { WriteOnly } from "@/components/write-only";
 import { DbBanner } from "@/components/db-banner";
 import { StatusBadge } from "@/components/status-badge";
 import { readDb } from "@/lib/db";
@@ -51,7 +52,9 @@ export default async function RegulationsPage() {
 
       <section className="max-w-3xl rounded-xl border bg-white p-6">
         <h2 className="mb-4 font-semibold">Neue Regulierung anlegen</h2>
-        <RegulationForm organizations={organizations.data ?? []} />
+        <WriteOnly>
+          <RegulationForm organizations={organizations.data ?? []} />
+        </WriteOnly>
       </section>
     </div>
   );

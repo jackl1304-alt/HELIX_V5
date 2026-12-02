@@ -1,4 +1,5 @@
 import { AuditForm } from "@/components/forms";
+import { WriteOnly } from "@/components/write-only";
 import { DbBanner } from "@/components/db-banner";
 import { formatDateTime } from "@/lib/format";
 import { readDb } from "@/lib/db";
@@ -13,10 +14,12 @@ export default async function AuditPage() {
     <div className="space-y-8">
       <div>
         <h1 className="text-3xl font-semibold tracking-tight">Audit Trail</h1>
-        <p className="mt-1 text-slate-500">Aktionen der Server Actions, geschrieben auf den Seed-Benutzer, bis es eine Anmeldung gibt.</p>
+        <p className="mt-1 text-slate-500">Aktionen der Server Actions, geschrieben auf das angemeldete Konto.</p>
       </div>
       <DbBanner message={error} />
-      <AuditForm />
+      <WriteOnly>
+        <AuditForm />
+      </WriteOnly>
 
       <div className="overflow-x-auto rounded-xl border bg-white">
         <table className="min-w-full text-left text-sm">
