@@ -85,6 +85,48 @@ const vigilance = [
       "Hersteller melden schwerwiegende Vorkommnisse über das Vigilance-Modul. MDR Artikel 87: Gefahr für die öffentliche Gesundheit unverzüglich, spätestens nach 2 Tagen; Tod oder unerwartete schwerwiegende Verschlechterung unverzüglich, spätestens nach 10 Tagen; sonstige schwerwiegende Vorkommnisse unverzüglich, spätestens nach 15 Tagen. Die öffentliche EUDAMED-Oberfläche bleibt die amtliche Quelle.",
     officialUrl: "https://health.ec.europa.eu/medical-devices-eudamed_en",
   },
+  {
+    source: "SWISSMEDIC",
+    externalId: "Vk_20261123_031",
+    title: "LIFEPAK 35",
+    deviceName: "MD: Defibrillators",
+    manufacturer: "PHYSIO-CONTROL, Inc.",
+    eventType: "Field safety corrective action",
+    jurisdiction: "CH",
+    reportDate: new Date("2026-12-01T00:00:00.000Z"),
+    severity: "FSCA",
+    summary:
+      "Swissmedic-FSCA Vk_20261123_031, veröffentlicht am 1. Dezember 2026. Defibrillator LIFEPAK 35 von PHYSIO-CONTROL, Modell 70335. Die Feldnachricht steht auf der öffentlichen FSCA-Liste.",
+    officialUrl: "https://fsca.swissmedic.ch/mep/#?q=Vk_20261123_031",
+  },
+  {
+    source: "SWISSMEDIC",
+    externalId: "Vk_20261130_001",
+    title: "CGM CLINICAL Medication",
+    deviceName: "MD: Medical device software",
+    manufacturer: "CompuGroup Medical Software GmbH",
+    eventType: "Field safety corrective action",
+    jurisdiction: "CH",
+    reportDate: new Date("2026-12-01T00:00:00.000Z"),
+    severity: "FSCA",
+    summary:
+      "Swissmedic-FSCA Vk_20261130_001, veröffentlicht am 1. Dezember 2026. Medizinproduktsoftware CGM CLINICAL Medication, Softwareversion 9.1. Die Feldnachricht steht auf der öffentlichen FSCA-Liste.",
+    officialUrl: "https://fsca.swissmedic.ch/mep/#?q=Vk_20261130_001",
+  },
+  {
+    source: "SWISSMEDIC",
+    externalId: "Vk_20261130_015",
+    title: "PRISMAX",
+    deviceName: "MD: Haemodialysis system, institutional",
+    manufacturer: "Baxter Healthcare SA",
+    eventType: "Field safety corrective action",
+    jurisdiction: "CH",
+    reportDate: new Date("2026-12-01T00:00:00.000Z"),
+    severity: "FSCA",
+    summary:
+      "Swissmedic-FSCA Vk_20261130_015, veröffentlicht am 1. Dezember 2026. Hämodialysesystem PRISMAX von Baxter Healthcare SA, Control Unit V3 und V2. Die Feldnachricht steht auf der öffentlichen FSCA-Liste.",
+    officialUrl: "https://fsca.swissmedic.ch/mep/#?q=Vk_20261130_015",
+  },
 ];
 
 const cases = [

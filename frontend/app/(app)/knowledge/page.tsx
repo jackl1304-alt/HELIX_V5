@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { DbBanner } from "@/components/db-banner";
 import { getKnowledge } from "@/app/knowledge-actions";
 import { readDb } from "@/lib/db";
@@ -57,6 +58,19 @@ export default async function KnowledgePage({ searchParams }: { searchParams: Pr
               </a>
             </div>
             <p className="mt-4 text-slate-700">{regulation.summary}</p>
+            {regulation.standards.length > 0 ? (
+              <p className="mt-3 text-sm text-slate-600">
+                Normen:{" "}
+                {regulation.standards.map((link, index) => (
+                  <span key={link.standard.id}>
+                    {index > 0 ? ", " : ""}
+                    <Link href={`/standards/${link.standard.id}`} className="text-teal-700 hover:underline">
+                      {link.standard.number}
+                    </Link>
+                  </span>
+                ))}
+              </p>
+            ) : null}
             {regulation.fullTextExcerpt ? (
               <blockquote className="mt-4 border-l-4 border-teal-500 pl-4 text-sm italic text-slate-600">
                 {regulation.fullTextExcerpt}

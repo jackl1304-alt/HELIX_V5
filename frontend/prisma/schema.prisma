@@ -67,6 +67,7 @@ model Regulation {
   organizationId    String?  // null = global knowledge base
   organization      Organization? @relation(fields: [organizationId], references: [id])
   clauses           Clause[]
+  standards         StandardRegulation[]
   createdAt         DateTime @default(now())
   updatedAt         DateTime @updatedAt
 
@@ -100,6 +101,7 @@ model Workflow {
   status         String
   organization   Organization @relation(fields: [organizationId], references: [id])
   organizationId String
+  standards      StandardWorkflow[]
 }
 
 model GuidanceDocument {
@@ -247,6 +249,44 @@ model ProjectFile {
   notes       String?  @db.Text
   content     Bytes?
   createdAt   DateTime @default(now())
+}
+
+model Standard {
+  id                String   @id @default(cuid())
+  number            String   @unique
+  title             String
+  edition           String
+  body              String
+  harmonisationMdr  String
+  harmonisationIvdr String
+  ojReference       String?  @db.Text
+  fdaRecognition    String?  @db.Text
+  officialUrl       String
+  summary           String   @db.Text
+  regulations       StandardRegulation[]
+  workflows         StandardWorkflow[]
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  @@index([body])
+}
+
+model StandardRegulation {
+  standard     Standard   @relation(fields: [standardId], references: [id], onDelete: Cascade)
+  standardId   String
+  regulation   Regulation @relation(fields: [regulationId], references: [id], onDelete: Cascade)
+  regulationId String
+
+  @@id([standardId, regulationId])
+}
+
+model StandardWorkflow {
+  standard   Standard @relation(fields: [standardId], references: [id], onDelete: Cascade)
+  standardId String
+  workflow   Workflow @relation(fields: [workflowId], references: [id], onDelete: Cascade)
+  workflowId String
+
+  @@id([standardId, workflowId])
 }
 
 model Alert {

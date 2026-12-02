@@ -167,6 +167,44 @@ export async function markAlertRead(_prev: ActionResult | null, formData: FormDa
   }
 }
 
+const memberRoles = ["ADMIN", "REGULATORY_MANAGER", "COMPLIANCE_OFFICER", "VIEWER"] as const;
+
+export async function updateMemberRole(_prev: ActionResult | null, formData: FormData): Promise<ActionResult> {
+  const parsed = z
+    .object({ membershipId: z.string().trim().min(1), role: z.enum(memberRoles) })
+    .safeParse({ membershipId: field(formData, "membershipId"), role: field(formData, "role") });
+  if (!parsed.success) return { ok: false, message: "Rolle oder Mitgliedschaft fehlt." };
+  try {
+    const { getServerSession } = await import("next-auth");
+    const { authOptions } = await import("@/auth");
+    const session = await getServerSession(authOptions);
+    if (session?.user?.role !== "ADMIN") return { ok: false, message: "Nur ein Admin ändert Rollen." };
+    const membership = await prisma.membership.findUnique({
+      where: { id: parsed.data.membershipId },
+      include: { user: { select: { email: true } } },
+    });
+    if (!membership) return { ok: false, message: "Mitgliedschaft nicht gefunden." };
+    if (membership.userId === session.user.id && parsed.data.role !== "ADMIN") {
+      return { ok: false, message: "Das eigene Admin-Konto bleibt Admin." };
+    }
+    await prisma.membership.update({ where: { id: membership.id }, data: { role: parsed.data.role } });
+    await prisma.auditLog.create({
+      data: {
+        action: "CHANGE_ROLE",
+        entity: "Membership",
+        entityId: membership.id,
+        userId: session.user.id,
+        details: { email: membership.user.email, role: parsed.data.role },
+      },
+    });
+    revalidatePath("/team");
+    revalidatePath("/audit");
+    return { ok: true, message: `Rolle von ${membership.user.email} ist jetzt ${parsed.data.role}.` };
+  } catch (error) {
+    return failure(error);
+  }
+}
+
 export async function askAssistant(_prev: { answer: string; mode: string } | null, formData: FormData) {
   const question = field(formData, "question").trim();
   if (question.length < 3) return { answer: "Die Frage braucht mindestens 3 Zeichen.", mode: "fallback" };

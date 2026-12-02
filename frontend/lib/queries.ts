@@ -95,7 +95,10 @@ export async function loadKnowledge(query?: string) {
   const [regulations, guidance, pathways] = await Promise.all([
     prisma.regulation.findMany({
       where: regulationWhere,
-      include: { clauses: { orderBy: { number: "asc" } } },
+      include: {
+        clauses: { orderBy: { number: "asc" } },
+        standards: { include: { standard: { select: { id: true, number: true } } } },
+      },
       orderBy: [{ jurisdiction: "asc" }, { code: "asc" }],
     }),
     prisma.guidanceDocument.findMany({
@@ -122,7 +125,10 @@ export async function listAuditLogs() {
 export async function listWorkflows() {
   return prisma.workflow.findMany({
     orderBy: { name: "asc" },
-    include: { organization: { select: { name: true } } },
+    include: {
+      organization: { select: { name: true } },
+      standards: { include: { standard: { select: { id: true, number: true, title: true } } } },
+    },
   });
 }
 

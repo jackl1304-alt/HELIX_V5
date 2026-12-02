@@ -11,7 +11,7 @@ function fallbackText(question: string, hits: SearchHit[]): string {
     return `Zur Frage „${question}“ liegen in Regularien, Rechtsprechung, Vigilanz und Patenten keine Treffer. Ohne HELIX_AI_API_KEY formuliere ich keine freie Antwort.`;
   }
   const lines = hits.slice(0, 5).map((hit) => `• ${hit.kind}: ${hit.title} — ${hit.snippet}`);
-  return `Ohne HELIX_AI_API_KEY antworte ich nur mit belegten Treffern aus der Wissensbasis.\n\n${lines.join("\n")}`;
+    return `Ohne HELIX_AI_API_KEY antworte ich nur mit belegten Treffern aus der Wissensbasis, einschließlich der Normenmetadaten.\n\n${lines.join("\n")}`;
 }
 
 export async function askKnowledge(question: string): Promise<AssistantAnswer> {

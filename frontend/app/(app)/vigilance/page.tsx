@@ -1,13 +1,14 @@
 import Link from "next/link";
 import { DbBanner } from "@/components/db-banner";
 import { syncMaude } from "@/lib/maude";
+import { syncSwissmedic } from "@/lib/swissmedic";
 import { prisma } from "@/lib/prisma";
 import { readDb } from "@/lib/db";
 import { formatDate } from "@/lib/format";
 
 export const metadata = { title: "Vigilanz" };
 
-const sources = ["MAUDE", "BFARM", "MHRA", "EUDAMED"];
+const sources = ["MAUDE", "BFARM", "MHRA", "EUDAMED", "SWISSMEDIC"];
 
 async function loadReports(source: string, q: string) {
   return prisma.vigilanceReport.findMany({
@@ -37,7 +38,12 @@ export default async function VigilancePage({
   const params = await searchParams;
   const q = params.q?.trim() ?? "";
   const source = sources.includes(params.source ?? "") ? (params.source as string) : "";
-  const live = !source || source === "MAUDE" ? await syncMaude(q || "infusion pump") : null;
+  const live = (
+    await Promise.all([
+      !source || source === "MAUDE" ? syncMaude(q || "infusion pump") : null,
+      !source || source === "SWISSMEDIC" ? syncSwissmedic() : null,
+    ])
+  ).filter((item) => item !== null);
   const { data, error } = await readDb(() => loadReports(source, q));
 
   return (
@@ -45,16 +51,19 @@ export default async function VigilancePage({
       <div>
         <h1 className="text-3xl font-semibold tracking-tight">Vigilanz</h1>
         <p className="mt-1 max-w-3xl text-slate-500">
-          MAUDE kommt live von openFDA, soweit die Schnittstelle antwortet. BfArM, MHRA und der EUDAMED-Rahmen sind
-          gesät und über dieselbe Liste filterbar. Neue MAUDE-Treffer werden gespeichert.
+          MAUDE kommt live von openFDA, Swissmedic aus der öffentlichen FSCA-Liste. BfArM, MHRA und der EUDAMED-Rahmen
+          sind gesät. Neue Treffer werden gespeichert und lösen einen Hinweis aus.
         </p>
       </div>
 
-      {live ? (
-        <p className={`rounded-lg border px-4 py-3 text-sm ${live.ok ? "border-teal-100 bg-teal-50 text-teal-900" : "border-amber-200 bg-amber-50 text-amber-950"}`}>
-          {live.message}
+      {live.map((item) => (
+        <p
+          key={item.message}
+          className={`rounded-lg border px-4 py-3 text-sm ${item.ok ? "border-teal-100 bg-teal-50 text-teal-900" : "border-amber-200 bg-amber-50 text-amber-950"}`}
+        >
+          {item.message}
         </p>
-      ) : null}
+      ))}
       <DbBanner message={error} />
 
       <form action="/vigilance" className="flex flex-wrap gap-2">

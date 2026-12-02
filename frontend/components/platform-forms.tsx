@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
-import { addProjectFile, askAssistant, createApproval, createProject, markAlertRead } from "@/app/platform-actions";
+import { addProjectFile, askAssistant, createApproval, createProject, markAlertRead, updateMemberRole } from "@/app/platform-actions";
 import type { ActionResult } from "@/lib/action-result";
 
 const inputClass =
@@ -158,6 +158,37 @@ export function ProjectFileForm({ projectId }: { projectId: string }) {
       <button type="submit" disabled={pending} className={buttonClass}>
         {pending ? "Speichert…" : "Zur Akte legen"}
       </button>
+    </form>
+  );
+}
+
+const memberRoles = [
+  { value: "ADMIN", label: "Admin" },
+  { value: "REGULATORY_MANAGER", label: "Regulatory Manager" },
+  { value: "COMPLIANCE_OFFICER", label: "Compliance" },
+  { value: "VIEWER", label: "Leser" },
+];
+
+export function RoleForm({ membershipId, role }: { membershipId: string; role: string }) {
+  const [state, formAction, pending] = useActionState(updateMemberRole, null);
+
+  return (
+    <form action={formAction} className="flex flex-wrap items-center gap-2">
+      <input type="hidden" name="membershipId" value={membershipId} />
+      <label htmlFor={`role-${membershipId}`} className="sr-only">
+        Rolle
+      </label>
+      <select id={`role-${membershipId}`} name="role" defaultValue={role} className={inputClass}>
+        {memberRoles.map((item) => (
+          <option key={item.value} value={item.value}>
+            {item.label}
+          </option>
+        ))}
+      </select>
+      <button type="submit" disabled={pending} className={buttonClass}>
+        {pending ? "Speichert…" : "Speichern"}
+      </button>
+      {state ? <span className={state.ok ? "text-sm text-teal-700" : "text-sm text-red-700"}>{state.message}</span> : null}
     </form>
   );
 }

@@ -60,12 +60,16 @@ Vorlage: `.env.example`. Next.js und Prisma lesen `frontend/.env`.
 | `HELIX_AI_API_KEY` | nein | OpenAI-kompatibler Schlüssel. Ohne Schlüssel antwortet der Assistent nur mit Treffern. |
 | `HELIX_AI_BASE_URL` | nein | Standard `https://api.openai.com/v1` |
 | `HELIX_AI_MODEL` | nein | Standard `gpt-4o-mini` |
+| `AZURE_AD_CLIENT_ID`, `AZURE_AD_CLIENT_SECRET`, `AZURE_AD_TENANT_ID` | nein | Microsoft Entra ID. Der Button erscheint nur, wenn alle drei gesetzt sind. |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | nein | Google. Der Button erscheint nur, wenn beide gesetzt sind. |
+| `OIDC_CLIENT_ID`, `OIDC_CLIENT_SECRET`, `OIDC_ISSUER` | nein | Beliebiger OIDC-Anbieter. `OIDC_NAME` beschriftet den Button. |
+| Callback-URLs | nein | `https://<projekt>.vercel.app/api/auth/callback/azure-ad`, `/google` und `/oidc`. Lokal dieselben Pfade unter `http://localhost:3000`. |
 
 ## Daten
 
 `npm run db:setup` erzeugt den Prisma-Client, spielt `frontend/prisma/migrations` ein und schreibt `backend/real-regulations-seed.ts` in die globale Wissensbasis (Regularien, MDCG-Guidance, Zulassungswege). Der Lauf ist wiederholbar und aktualisiert diese globalen Einträge anhand des Codes.
 
-Zusätzlich legt der Seed die Organisation **HELIX Demo**, die Konten **marco@helix.local** (Admin) und **viewer@helix.local** (Leser), drei Arbeits-Workflows, Vigilanzmeldungen, EuGH- und BGH-Entscheidungen, interne Zulassungsvorgänge, Projektakten und Hinweise an. Passwort beider Konten: `helix-local`. Ein erneuter Seed setzt diese Passwörter zurück. Die Workflows und Zulassungsvorgänge sind interne Startpunkte, keine behördlichen Datensätze. Eigene Workflows bleiben beim erneuten Seed erhalten.
+Zusätzlich legt der Seed die Organisation **HELIX Demo**, die Konten **marco@helix.local** (Admin) und **viewer@helix.local** (Leser), drei Arbeits-Workflows, Vigilanzmeldungen einschließlich Swissmedic, EuGH- und BGH-Entscheidungen, Normenmetadaten, interne Zulassungsvorgänge, Projektakten und Hinweise an. Passwort beider Konten: `helix-local`. Ein erneuter Seed setzt diese Passwörter zurück. Die Workflows und Zulassungsvorgänge sind interne Startpunkte, keine behördlichen Datensätze. Eigene Workflows bleiben beim erneuten Seed erhalten.
 
 Schema (eine Quelle): `frontend/prisma/schema.prisma`. Neon und Vercel: `docs/VERCEL_NEON_SETUP.md`.
 
@@ -79,6 +83,6 @@ npm run db:setup     # generate, migrate, seed
 
 ## Noch offen
 
-Anmeldung läuft über next-auth 4 mit E-Mail und Passwort. Rollen aus dem Schema steuern das Schreiben: Admin, Regulatory Manager und Compliance dürfen speichern, Leser nicht. Vigilanz, Rechtsprechung, Zulassungstracker, Projektakten, Hinweise, Volltextsuche und der Assistent sind angebunden.
+Anmeldung läuft über next-auth 4 mit E-Mail und Passwort. Microsoft Entra ID, Google und ein generischer OIDC-Anbieter kommen dazu, sobald ihre Variablen gesetzt sind. Rollen aus dem Schema steuern das Schreiben: Admin, Regulatory Manager und Compliance dürfen speichern, Leser nicht. Ein Admin ändert Rollen unter `/team`. Vigilanz einschließlich Swissmedic, Rechtsprechung, Normen, Zulassungstracker, Projektakten, Hinweise, Volltextsuche und der Assistent sind angebunden.
 
-Gegen `docs/COVERAGE_MATRIX.md` und `docs/ARCHITECTURE.md` bleiben das NestJS-Backend, OpenSearch und SSO jenseits der Anmeldung mit Passwort offen.
+Gegen `docs/ARCHITECTURE.md` bleiben das NestJS-Backend und OpenSearch offen.

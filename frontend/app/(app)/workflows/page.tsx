@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { WorkflowForm, WorkflowStatusForm } from "@/components/forms";
 import { WriteOnly } from "@/components/write-only";
 import { DbBanner } from "@/components/db-banner";
@@ -31,6 +32,19 @@ export default async function WorkflowsPage() {
               </div>
               <StatusBadge status={workflow.status} />
             </div>
+            {workflow.standards.length > 0 ? (
+              <p className="text-sm text-slate-600">
+                Normen:{" "}
+                {workflow.standards.map((link, index) => (
+                  <span key={link.standard.id}>
+                    {index > 0 ? ", " : ""}
+                    <Link href={`/standards/${link.standard.id}`} className="text-teal-700 hover:underline">
+                      {link.standard.number}
+                    </Link>
+                  </span>
+                ))}
+              </p>
+            ) : null}
             <WriteOnly>
               <WorkflowStatusForm id={workflow.id} status={workflow.status} />
             </WriteOnly>

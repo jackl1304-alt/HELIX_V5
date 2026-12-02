@@ -62,6 +62,13 @@ export async function globalSearch(raw: string): Promise<SearchHit[]> {
               @@ to_tsquery('simple', ${terms})
            OR title ILIKE ${pattern} OR summary ILIKE ${pattern} OR "deviceName" ILIKE ${pattern} OR "externalId" ILIKE ${pattern}
         UNION ALL
+        SELECT 'Norm', id, number || ' ' || title, left(summary, 220), '/standards/' || id,
+          ts_rank(to_tsvector('simple', coalesce(number, '') || ' ' || coalesce(title, '') || ' ' || coalesce(summary, '') || ' ' || coalesce(edition, '') || ' ' || coalesce("ojReference", '') || ' ' || coalesce("fdaRecognition", '')), to_tsquery('simple', ${terms}))
+        FROM "Standard"
+        WHERE to_tsvector('simple', coalesce(number, '') || ' ' || coalesce(title, '') || ' ' || coalesce(summary, '') || ' ' || coalesce(edition, '') || ' ' || coalesce("ojReference", '') || ' ' || coalesce("fdaRecognition", ''))
+              @@ to_tsquery('simple', ${terms})
+           OR number ILIKE ${pattern} OR title ILIKE ${pattern} OR summary ILIKE ${pattern} OR edition ILIKE ${pattern}
+        UNION ALL
         SELECT 'Patent', id, title, left(coalesce(abstract, summary), 220), '/patents',
           ts_rank(to_tsvector('simple', coalesce(title, '') || ' ' || coalesce(summary, '') || ' ' || coalesce(abstract, '') || ' ' || coalesce("patentNumber", '')), to_tsquery('simple', ${terms}))
         FROM "PatentReference"

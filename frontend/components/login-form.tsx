@@ -3,7 +3,13 @@
 import { signIn } from "next-auth/react";
 import { useState } from "react";
 
-export function LoginForm({ callbackUrl }: { callbackUrl: string }) {
+export function LoginForm({
+  callbackUrl,
+  providers,
+}: {
+  callbackUrl: string;
+  providers: { id: string; label: string }[];
+}) {
   const [error, setError] = useState("");
   const [pending, setPending] = useState(false);
 
@@ -27,6 +33,22 @@ export function LoginForm({ callbackUrl }: { callbackUrl: string }) {
   }
 
   return (
+    <div className="space-y-4">
+      {providers.length > 0 ? (
+        <div className="space-y-2">
+          {providers.map((provider) => (
+            <button
+              key={provider.id}
+              type="button"
+              onClick={() => signIn(provider.id, { callbackUrl })}
+              className="w-full rounded-lg border border-slate-200 px-4 py-2 text-sm font-medium hover:bg-slate-50"
+            >
+              Weiter mit {provider.label}
+            </button>
+          ))}
+          <p className="pt-2 text-center text-xs uppercase tracking-wide text-slate-400">oder mit Passwort</p>
+        </div>
+      ) : null}
     <form onSubmit={onSubmit} className="space-y-4">
       <div>
         <label htmlFor="email" className="mb-1 block text-sm font-medium">
@@ -68,5 +90,6 @@ export function LoginForm({ callbackUrl }: { callbackUrl: string }) {
         {pending ? "Prüft…" : "Anmelden"}
       </button>
     </form>
+    </div>
   );
 }

@@ -13,7 +13,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
       <div>
         <h1 className="text-3xl font-semibold tracking-tight">Suche</h1>
         <p className="mt-1 max-w-3xl text-slate-500">
-          Volltext über Regularien, Rechtsprechung, Vigilanz und Patente. Postgres nutzt einfache Textsuche und einen
+          Volltext über Regularien, Normen, Rechtsprechung, Vigilanz und Patente. Postgres nutzt einfache Textsuche und einen
           Teilstring-Vergleich.
         </p>
       </div>

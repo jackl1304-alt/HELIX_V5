@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { configuredSsoProviders } from "@/auth";
 import { LoginForm } from "@/components/login-form";
 import { LogoMark } from "@/components/logo-mark";
 
@@ -23,9 +24,11 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
         <p className="mt-2 text-sm text-slate-500">
           Seed-Konten nach <code className="text-slate-700">npm run db:seed</code>: marco@helix.local (Admin) und
           viewer@helix.local (Leser). Passwort jeweils helix-local. Ein erneuter Seed setzt diese Passwörter zurück.
+          Microsoft, Google und ein Unternehmens-IdP erscheinen hier, sobald ihre Variablen gesetzt sind. Neue
+          SSO-Konten werden der ersten Organisation als Leser zugeordnet. Ein Admin ändert die Rolle danach unter Rollen.
         </p>
         <div className="mt-8 rounded-xl border bg-white p-6 shadow-sm">
-          <LoginForm callbackUrl={safeCallback(params.callbackUrl)} />
+          <LoginForm callbackUrl={safeCallback(params.callbackUrl)} providers={configuredSsoProviders()} />
         </div>
       </div>
     </div>

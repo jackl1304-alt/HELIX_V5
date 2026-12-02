@@ -12,7 +12,7 @@ export default function AssistantPage() {
         <p className="mt-1 text-slate-500">
           {configured
             ? "Ein Modellschlüssel ist gesetzt. Antworten bleiben an die Treffer der Wissensbasis gebunden."
-            : "Kein HELIX_AI_API_KEY. Der Assistent nennt nur Treffer aus Regularien, Rechtsprechung, Vigilanz und Patenten."}
+            : "Kein HELIX_AI_API_KEY. Der Assistent nennt nur Treffer aus Regularien, Normen, Rechtsprechung, Vigilanz und Patenten."}
         </p>
       </div>
       <section className="rounded-xl border bg-white p-6">

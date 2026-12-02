@@ -3,6 +3,7 @@ import { config as loadEnv } from "dotenv";
 import { resolve } from "node:path";
 import { STARTER_WORKFLOWS } from "../lib/workflow";
 import { seedPlatform } from "./platform-seed";
+import { seedStandards } from "./standards-seed";
 import {
   realApprovalPathways,
   realGuidanceDocuments,
@@ -166,6 +167,7 @@ async function main() {
     }
 
     await seedPlatform(prisma, organization.id, user.id);
+    await seedStandards(prisma);
 
     const [regulations, guidance, pathways, workflows] = await Promise.all([
       prisma.regulation.count({ where: { organizationId: null } }),

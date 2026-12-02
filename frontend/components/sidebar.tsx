@@ -2,13 +2,14 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Bell, Bot, ClipboardList, FileSearch, FolderOpen, GitBranch, LayoutDashboard, Library, Scale, ScrollText, Search, ShieldAlert } from "lucide-react";
+import { Bell, Bot, BookMarked, ClipboardList, FileSearch, FolderOpen, GitBranch, LayoutDashboard, Library, Scale, ScrollText, Search, ShieldAlert, Users } from "lucide-react";
 import { LogoMark } from "@/components/logo-mark";
 
 const links = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { href: "/regulations", label: "Regularien", icon: Scale },
   { href: "/knowledge", label: "Knowledge Base", icon: Library },
+  { href: "/standards", label: "Normen", icon: BookMarked },
   { href: "/patents", label: "EPO Patente", icon: FileSearch },
   { href: "/vigilance", label: "Vigilanz", icon: ShieldAlert },
   { href: "/cases", label: "Rechtsprechung", icon: Scale },
@@ -19,6 +20,7 @@ const links = [
   { href: "/assistant", label: "Assistent", icon: Bot },
   { href: "/workflows", label: "Workflows", icon: GitBranch },
   { href: "/audit", label: "Audit Trail", icon: ScrollText },
+  { href: "/team", label: "Rollen", icon: Users },
 ];
 
 export function Sidebar() {
