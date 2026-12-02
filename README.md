@@ -57,11 +57,11 @@ Vorlage: `.env.example`. Next.js und Prisma lesen `frontend/.env`.
 
 ## Daten
 
-`npm run db:setup` erzeugt den Prisma-Client, spielt `backend/migrations` ein und schreibt `backend/real-regulations-seed.ts` in die globale Wissensbasis (Regularien, MDCG-Guidance, Zulassungswege). Der Lauf ist wiederholbar und aktualisiert diese globalen Einträge anhand des Codes.
+`npm run db:setup` erzeugt den Prisma-Client, spielt `frontend/prisma/migrations` ein und schreibt `backend/real-regulations-seed.ts` in die globale Wissensbasis (Regularien, MDCG-Guidance, Zulassungswege). Der Lauf ist wiederholbar und aktualisiert diese globalen Einträge anhand des Codes.
 
 Zusätzlich legt der Seed die Organisation **HELIX Demo**, den Benutzer **Marco** und drei Arbeits-Workflows an. Die Workflows sind interne Startpunkte, keine behördlichen Datensätze. Eigene Workflows bleiben beim erneuten Seed erhalten.
 
-Schema: `backend/schema.prisma`.
+Schema (eine Quelle): `frontend/prisma/schema.prisma`. Neon und Vercel: `docs/VERCEL_NEON_SETUP.md`.
 
 ## Nützliche Befehle
 

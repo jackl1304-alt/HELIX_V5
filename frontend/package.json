@@ -15,7 +15,7 @@
     "db:setup": "prisma generate && prisma migrate deploy && prisma db seed"
   },
   "prisma": {
-    "schema": "../backend/schema.prisma",
+    "schema": "prisma/schema.prisma",
     "seed": "tsx prisma/seed.ts"
   },
   "dependencies": {
